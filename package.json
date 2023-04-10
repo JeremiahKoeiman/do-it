@@ -1,0 +1,24 @@
+{
+  "name": "do-it",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JeremiahKoeiman/do-it.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/JeremiahKoeiman/do-it/issues"
+  },
+  "homepage": "https://github.com/JeremiahKoeiman/do-it#readme",
+  "workspaces":[
+    "api/*"
+  ]
+}
