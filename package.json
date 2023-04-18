@@ -5,20 +5,36 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky install"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/JeremiahKoeiman/do-it.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Jeremiah Koeiman",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/JeremiahKoeiman/do-it/issues"
   },
   "homepage": "https://github.com/JeremiahKoeiman/do-it#readme",
-  "workspaces":[
+  "workspaces": [
     "api/*"
-  ]
+  ],
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^17.6.1",
+    "@commitlint/config-conventional": "^17.6.1",
+    "@commitlint/prompt": "^17.6.1",
+    "@commitlint/prompt-cli": "^17.6.1",
+    "commitizen": "^4.3.0",
+    "cz-git": "^1.6.1",
+    "husky": "^8.0.3",
+    "prettier": "^2.8.7"
+  }
 }

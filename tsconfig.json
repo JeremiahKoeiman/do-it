@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "rootDir": ".",
+        "baseUrl": ".",
+        "paths": {
+            "@core/api/*": ["api/src/*"]
+        }
+    },
+    "exclude": ["node_modules"]
+}
