@@ -7,7 +7,7 @@ const Configuration = {
         }
     },
     rules: {
-        'type-enum': [2, 'always', ['fix', 'hotfix', 'feat', 'ci', 'style', 'refactor', 'docs', 'test', 'revert', 'chore']],
+        'type-enum': [2, 'always', ['fix', 'hotfix', 'feat', 'ci', 'style', 'refactor', 'docs', 'test', 'revert', 'chore', 'deps']],
         'type-case': [1, 'always', ['lower-case']],
         'type-empty': [2, 'never'],
         'type-min-length': [2, 'always', 2],
