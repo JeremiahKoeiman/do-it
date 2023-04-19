@@ -1,15 +1,21 @@
 version: '3.9'
 services:
-  api:
-    container_name: api
-    working_dir: '/api'
-    build: .
+  mariadb:
+    image: mariadb
+    restart: always
     ports:
-      - "3000:3000"
-    volumes:
-      - ./api:/api
-      - '/api/node_modules'
-    command: "npm run start:dev"
-    tty: true
+      - 3306:3306
+    expose:
+      - '3306'
     environment:
-      - CHOKIDAR_USEPOLLING=true
+      - MARIADB_ROOT_PASSWORD=${DB_PASSWORD}
+      - MARIADB_DATABASE=${DB_NAME}
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8080:80
+    environment:
+      - PMA_HOST=${PMA_HOST}
+      - PMA_PORT=${DB_PORT}
