@@ -6,17 +6,17 @@ export class AppController {
   constructor(private readonly appService: AppService) {}
 
   @Get('hello')
-  getHello(): string {
+  public getHello(): string {
     return this.appService.getHello();
   }
 
   @Get('bye')
-  getBye(): string {
+  public getBye(): string {
     return this.appService.getBye();
   }
 
   @Get('yeet')
-  getYeet(): string {
+  public getYeet(): string {
     return this.appService.getYeet();
   }
 }
