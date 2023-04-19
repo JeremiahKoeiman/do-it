@@ -1,27 +1,22 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { TodosModule } from './todos/todos.module';
 import * as path from 'path';
+import { dataSourceOptions } from '../config/ormconfig';
+import { testDataSourceOptions } from '../config/test.ormconfig';
+import { isTestEnvironment } from './common/util/functions';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       envFilePath: path.resolve(process.cwd(), '../.env'),
     }),
-    TypeOrmModule.forRoot({
-      type: 'mariadb',
-      host: process.env.DB_HOST,
-      port: 3306,
-      username: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
-      autoLoadEntities: true,
-      synchronize: true, //TODO: turn off for production
+    TypeOrmModule.forRootAsync({
+      useFactory: () =>
+        isTestEnvironment ? testDataSourceOptions : dataSourceOptions,
     }),
+    TodosModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}
