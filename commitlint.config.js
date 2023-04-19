@@ -47,7 +47,7 @@ const Configuration = {
           { value: 'config', name: 'config:      Config updates' },
         ],
         themeColorCode: '',
-        upperCaseSubject: true,
+        upperCaseSubject: false,
         markBreakingChangeMode: true,
         allowBreakingChanges: ['feat', 'fix'],
         breaklineNumber: 100,
