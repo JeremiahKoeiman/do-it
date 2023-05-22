@@ -35,7 +35,7 @@
     "commitizen": "^4.3.0",
     "cz-git": "^1.6.1",
     "husky": "^8.0.3",
-    "prettier": "^2.8.7",
+    "prettier": "^2.8.8",
     "tsconfig-paths": "^4.2.0",
     "tsconfig-paths-jest": "^0.0.1"
   },
