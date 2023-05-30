@@ -1,0 +1,40 @@
+name: Create pull request and link Issue
+on:
+  push:
+    branches-ignore:
+      - 'master'
+      - 'develop'
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        with:
+          fetch-depth: 0 # this is needed for commit message
+
+      - name: Get branch name
+        id: branch
+        run: |
+          echo "::set-output name=branch::$(git rev-parse --abbrev-ref HEAD)"
+
+      - name: Get commit message
+        id: commit
+        run: |
+          echo "::set-output name=message::$(git log --format=%B -n 1 ${{ github.event.after }})"
+
+      - name: Extract ticket number commit message
+        id: ticket
+        run: |
+          echo "::set-output name=ticket::$(echo '${{ steps.commit.outputs.message }}' | grep -oP '#\d+')"
+
+      - name: Create Pull Request
+        id: cpr
+        uses: peter-evans/create-pull-request@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: ${{ steps.commit.outputs.message }}
+          title: ${{ steps.commit.outputs.message }}
+          branch: develop
+          body: 'Resolve ${{ steps.ticket.outputs.ticket }}'
