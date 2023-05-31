@@ -1,0 +1,55 @@
+name: Create pull request
+
+on:
+  push:
+    branches-ignore:
+      - 'master'
+      - 'develop'
+
+jobs:
+  pull-request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Get branch name
+        id: branch
+        run: |
+          echo "::set-output name=branch::$(git rev-parse --abbrev-ref HEAD)"
+
+      - name: Get commit message
+        id: commit
+        run: |
+          echo "::set-output name=message::$(git log --format=%B -n 1 ${{ github.event.after }})"
+
+      - name: Extract ticket number commit message
+        id: ticket
+        run: |
+          echo "::set-output name=ticket::$(echo '${{ steps.commit.outputs.message }}' | grep -oP '#\d+')"
+
+      - name: Create pr
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const { repo, owner } = context.repo;
+            const pulls = await github.rest.pulls.list({
+              owner: owner,
+              repo: repo,
+              head: context.ref,
+              base: 'develop',
+              state: 'open',
+            });
+
+            if (pulls.data.length < 1) {
+              await github.rest.pulls.create({
+                title: '${{ steps.branch.outputs.branch }}',
+                owner: owner,
+                repo: repo,
+                head: context.ref,
+                base: 'develop',
+                body: [
+                  'Resolve ${{ steps.ticket.outputs.ticket }}',
+                ].join('\n'),
+              });
+            }
