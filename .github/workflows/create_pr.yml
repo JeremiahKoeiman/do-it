@@ -1,5 +1,4 @@
 name: Create pull request
-
 on:
   push:
     branches-ignore:
@@ -12,6 +11,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
+        with:
+          fetch-depth: 0
 
       - name: Get branch name
         id: branch
@@ -36,7 +37,7 @@ jobs:
             const pulls = await github.rest.pulls.list({
               owner: owner,
               repo: repo,
-              head: context.ref,
+              head: owner + ":" + '${{ steps.branch.outputs.branch }}',
               base: 'develop',
               state: 'open',
             });

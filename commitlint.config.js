@@ -6,7 +6,9 @@ const issue = execSync('git rev-parse --abbrev-ref HEAD')
   .split('-')[0]
   .split('/')[1]
 
-const ticketNumber = `#${issue}`
+const ticketNumber = `#${issue}`;
+
+const messagesToIgnore = ['wip', 'WIP', 'deps', 'deps-dev'];
 
 /** @type {import('cz-git').UserConfig} */
 const Configuration = {
@@ -27,7 +29,7 @@ const Configuration = {
     'subject-empty': [2, 'never'],
     'subject-min-length': [2, 'always', 5]
   },
-  ignores: [(commit) => commit.includes('wip') || commit.includes('WIP')],
+  ignores: [(commit) => messagesToIgnore.some((message) => commit.includes(message))],
   prompt: {
     messages: {
       type: 'Select the type of change you\'re committing:',
@@ -58,7 +60,7 @@ const Configuration = {
     themeColorCode: '',
     upperCaseSubject: false,
     markBreakingChangeMode: true,
-    allowBreakingChanges: ['feat', 'fix'],
+    allowBreakingChanges: ['feat', 'fix', 'refactor'],
     breaklineNumber: 100,
     breaklineChar: '|',
     skipQuestions: ['body', 'footerPrefix', 'footer'],
