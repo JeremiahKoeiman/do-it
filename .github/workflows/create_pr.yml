@@ -54,3 +54,5 @@ jobs:
                 ].join('\n'),
               });
             }
+        env:
+          GITHUB_TOKEN: ${{ secrets.PR_ISSUE_TOKEN }}
