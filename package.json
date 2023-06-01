@@ -40,6 +40,6 @@
     "tsconfig-paths-jest": "^0.0.1"
   },
   "dependencies": {
-    "dotenv": "^16.0.3"
+    "dotenv": "^16.1.3"
   }
 }
