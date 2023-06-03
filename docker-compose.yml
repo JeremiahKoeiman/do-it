@@ -12,8 +12,6 @@ services:
       - MARIADB_ROOT_PASSWORD=${DB_PASSWORD}
       - MARIADB_DATABASE=${DB_NAME}
       - TZ=Etc/UTC
-    volumes:
-      - ./sql:/docker-entrypoint-initdb.d
 
   testdb:
     container_name: testdb
