@@ -15,8 +15,8 @@ import {
 
 @Entity()
 export class Todo {
-  @PrimaryGeneratedColumn()
-  public id: number;
+  @PrimaryGeneratedColumn('uuid')
+  public id: string;
 
   @Column()
   public title: string;

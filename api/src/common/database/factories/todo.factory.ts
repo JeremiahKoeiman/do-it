@@ -11,10 +11,10 @@ export class TodoFactory extends BaseFactory<Todo> {
 
   protected definition(): Partial<Todo> {
     return {
-      id: faker.datatype.number({ min: 1 }),
+      id: faker.string.uuid(),
       title: faker.lorem.sentence(),
-      priority: faker.datatype.number({ min: 1, max: 4 }),
-      completed: faker.datatype.number({ min: 0, max: 1 }),
+      priority: faker.number.int({ min: 1, max: 4 }),
+      completed: faker.number.int({ min: 0, max: 1 }),
       description: faker.lorem.words(10),
       comment: faker.lorem.paragraph(),
       deadline: dateToSQLDateTime(faker.date.future()),

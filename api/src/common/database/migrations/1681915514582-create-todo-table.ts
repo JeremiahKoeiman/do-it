@@ -10,11 +10,12 @@ export class CreateTodoTable1681915514582 implements MigrationInterface {
           {
             name: 'id',
             primaryKeyConstraintName: 'id',
-            type: 'int',
+            type: 'varchar',
             isPrimary: true,
-            generationStrategy: 'increment',
+            generationStrategy: 'uuid',
             isNullable: false,
             isGenerated: true,
+            length: '36',
           },
           {
             name: 'title',
@@ -78,6 +79,7 @@ export class CreateTodoTable1681915514582 implements MigrationInterface {
     );
 
     const todos = new TodoFactory().create(10);
+    console.log(todos);
     await queryRunner.manager.save(todos);
   }
 
