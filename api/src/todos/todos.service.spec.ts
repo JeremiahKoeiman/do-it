@@ -15,10 +15,30 @@ describe('TodosService', () => {
     createMock<Repository<Todo>>();
 
   const todos = [
-    new Todo({ id: 1, title: 'title 1', priority: 2, completed: 0 }),
-    new Todo({ id: 2, title: 'title 2', priority: 2, completed: 0 }),
-    new Todo({ id: 3, title: 'title 3', priority: 2, completed: 0 }),
-    new Todo({ id: 4, title: 'title 4', priority: 2, completed: 0 }),
+    new Todo({
+      id: '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae',
+      title: 'title 1',
+      priority: 2,
+      completed: 0,
+    }),
+    new Todo({
+      id: 'b2309a6a-1f9f-479f-83c2-ecfe13a93476',
+      title: 'title 2',
+      priority: 2,
+      completed: 0,
+    }),
+    new Todo({
+      id: 'e517cb3b-a825-427c-a2b2-4d9dc813f556',
+      title: 'title 3',
+      priority: 2,
+      completed: 0,
+    }),
+    new Todo({
+      id: '122e2d95-efee-4fb3-9038-1e3ffe972fc2',
+      title: 'title 4',
+      priority: 2,
+      completed: 0,
+    }),
   ];
 
   beforeEach(async () => {
@@ -56,8 +76,8 @@ describe('TodosService', () => {
 
   describe('findOne', () => {
     it('should call findOne method on repository', async () => {
-      const id = '4';
-      const todoToFind = todos.find((todo) => todo.id === +id);
+      const id = '122e2d95-efee-4fb3-9038-1e3ffe972fc2';
+      const todoToFind = todos.find((todo) => todo.id === id);
       await service.findOne(id);
 
       jest
@@ -65,7 +85,7 @@ describe('TodosService', () => {
         .mockReturnValueOnce(Promise.resolve(todoToFind));
 
       expect(mockRepository.findOne).toHaveBeenCalledWith({
-        where: { id: +id },
+        where: { id },
       });
     });
 
@@ -85,15 +105,17 @@ describe('TodosService', () => {
       }
     });
 
-    it('should return an todo with id 4', async () => {
-      expect(await service.findOne('4')).toBe(todos[3]);
+    it('should return an todo with uuid 122e2d95-efee-4fb3-9038-1e3ffe972fc2', async () => {
+      expect(
+        await service.findOne('122e2d95-efee-4fb3-9038-1e3ffe972fc2'),
+      ).toBe(todos[3]);
     });
   });
 
   describe('create', () => {
     it('should call create on repository and save the created todo', async () => {
       const todo = new Todo({
-        id: 5,
+        id: 'c4f2bde1-3994-49df-ba01-8a1e657ff05b',
         title: 'title 5',
         description: 'Description',
         priority: 2,
@@ -106,7 +128,7 @@ describe('TodosService', () => {
 
     it('should create a new todo', async () => {
       const todo = new Todo({
-        id: 6,
+        id: 'f91187c1-c41b-4e92-a18e-957455785b0b',
         title: 'title 5',
         description: 'Description',
         priority: 2,
@@ -126,7 +148,7 @@ describe('TodosService', () => {
       jest.spyOn(service, 'update').mockResolvedValue({} as any);
 
       try {
-        await service.update('1', {});
+        await service.update('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae', {});
       } catch (error) {
         expect(error).toBeInstanceOf(BadRequestException);
         expect(error).toThrowError(
@@ -139,10 +161,11 @@ describe('TodosService', () => {
     });
 
     it('should call the preload method on the repository', async () => {
+      const id = '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae';
       const updatedTitle = { title: 'updated title' };
-      await service.update('1', updatedTitle);
+      await service.update(id, updatedTitle);
       expect(mockRepository.preload).toHaveBeenCalledWith({
-        id: 1,
+        id,
         ...updatedTitle,
       });
     });
@@ -151,7 +174,9 @@ describe('TodosService', () => {
       mockRepository.preload = jest.fn().mockReturnValueOnce(undefined);
 
       try {
-        await service.update('5', { title: 'new title' });
+        await service.update('f91187c1-c41b-4e92-a18e-957455785b0b', {
+          title: 'new title',
+        });
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
         expect(error).toThrowError(
@@ -165,7 +190,7 @@ describe('TodosService', () => {
 
     it('should save the updated todo', async () => {
       const todo = new Todo({
-        id: 6,
+        id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
         title: 'title 5',
         description: 'Description',
         priority: 2,
@@ -173,7 +198,7 @@ describe('TodosService', () => {
       });
 
       const updatedTodo = new Todo({
-        id: 6,
+        id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
         title: 'updated title',
         description: 'Description',
         priority: 2,
@@ -185,22 +210,27 @@ describe('TodosService', () => {
         .mockReturnValueOnce(Promise.resolve(todo));
 
       const updatedTitle = { title: 'updated title' };
-      await service.update('6', updatedTitle);
+      await service.update(
+        '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
+        updatedTitle,
+      );
       expect(mockRepository.save).toHaveBeenCalledWith(updatedTodo);
     });
   });
 
   describe('archive', () => {
-    it('should call softDelete method on repository with specific id', async () => {
-      await service.archive('2');
-      expect(mockRepository.softDelete).toHaveBeenCalledWith('2');
+    it('should call softDelete method on repository with specific uuid', async () => {
+      await service.archive('b2309a6a-1f9f-479f-83c2-ecfe13a93476');
+      expect(mockRepository.softDelete).toHaveBeenCalledWith(
+        'b2309a6a-1f9f-479f-83c2-ecfe13a93476',
+      );
     });
 
     it('shoud throw NotFoundException when no row is affected', async () => {
       jest.spyOn(service, 'archive').mockReturnValueOnce(undefined);
 
       try {
-        await service.archive('5');
+        await service.archive('9743f6c4-4973-497d-82bf-f8d584a5a802');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
         expect(error).toThrowError(
@@ -213,8 +243,9 @@ describe('TodosService', () => {
     });
 
     it('should call the correct methods on createQueryBuilder adn return the archived todo', async () => {
+      const id = 'b2309a6a-1f9f-479f-83c2-ecfe13a93476';
       const archivedTodo = new Todo({
-        id: 2,
+        id,
         title: 'title 5',
         description: 'Description',
         priority: 2,
@@ -232,35 +263,35 @@ describe('TodosService', () => {
         .fn()
         .mockReturnValue(mockQueryBuilder);
 
-      await service.archive('2');
+      await service.archive(id);
 
       expect(mockRepository.createQueryBuilder).toHaveBeenCalled();
       expect(mockRepository.createQueryBuilder).toReturnWith(mockQueryBuilder);
       expect(mockRepository.createQueryBuilder().where).toHaveBeenCalledWith({
-        id: '2',
+        id,
       });
       expect(
-        mockRepository.createQueryBuilder().where({ id: '2' }).withDeleted,
+        mockRepository.createQueryBuilder().where({ id }).withDeleted,
       ).toHaveBeenCalled();
       expect(
-        mockRepository.createQueryBuilder().where({ id: '2' }).withDeleted()
-          .getOne,
+        mockRepository.createQueryBuilder().where({ id }).withDeleted().getOne,
       ).toHaveBeenCalled();
       expect(mockQueryBuilder.getOne()).toBe(archivedTodo);
     });
   });
 
   describe('restore', () => {
-    it('should call restore method on repository with specific id', async () => {
-      await service.restore('2');
-      expect(mockRepository.restore).toHaveBeenCalledWith('2');
+    it('should call restore method on repository with specific uuid', async () => {
+      const uuid = 'b2309a6a-1f9f-479f-83c2-ecfe13a93476';
+      await service.restore(uuid);
+      expect(mockRepository.restore).toHaveBeenCalledWith(uuid);
     });
 
     it('shoud throw NotFoundException when no row is affected', async () => {
       jest.spyOn(service, 'restore').mockReturnValueOnce(undefined);
 
       try {
-        await service.restore('5');
+        await service.restore('215eb3a5-227a-40f8-ad38-780485ff8747');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
         expect(error).toThrowError(
@@ -273,20 +304,22 @@ describe('TodosService', () => {
     });
 
     it('should call the findOne method to get the restored todo', async () => {
+      const uuid = 'b2309a6a-1f9f-479f-83c2-ecfe13a93476';
       service.findOne = jest.fn();
-      await service.restore('2');
-      expect(service.findOne).toHaveBeenCalledWith('2');
+      await service.restore(uuid);
+      expect(service.findOne).toHaveBeenCalledWith(uuid);
     });
   });
 
   describe('remove', () => {
     it('should remove the selected todo', async () => {
+      const uuid = 'b2309a6a-1f9f-479f-83c2-ecfe13a93476';
       const mockFn = jest.fn();
       service.findOne = mockFn;
 
-      await service.remove('2');
-      expect(service.findOne).toHaveBeenCalledWith('2');
-      expect(mockRepository.remove).toHaveBeenCalledWith(mockFn('2'));
+      await service.remove(uuid);
+      expect(service.findOne).toHaveBeenCalledWith(uuid);
+      expect(mockRepository.remove).toHaveBeenCalledWith(mockFn(uuid));
     });
   });
 });

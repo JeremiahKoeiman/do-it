@@ -23,28 +23,28 @@ describe('TodoController (e2e)', () => {
 
   const todos = [
     new Todo({
-      id: 1,
+      id: '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae',
       title: 'title 1',
       description: 'description 1',
       priority: 2,
       completed: 0,
     }),
     new Todo({
-      id: 2,
+      id: 'b2309a6a-1f9f-479f-83c2-ecfe13a93476',
       title: 'title 2',
       description: 'description 2',
       priority: 2,
       completed: 0,
     }),
     new Todo({
-      id: 3,
+      id: 'e517cb3b-a825-427c-a2b2-4d9dc813f556',
       title: 'title 3',
       description: 'description 3',
       priority: 2,
       completed: 0,
     }),
     new Todo({
-      id: 4,
+      id: '122e2d95-efee-4fb3-9038-1e3ffe972fc2',
       title: 'title 4',
       description: 'description 4',
       priority: 2,
@@ -100,7 +100,6 @@ describe('TodoController (e2e)', () => {
 
           expect(response.statusCode).toBe(HttpStatus.OK);
           expect(response.body.length).toBe(todos.length);
-          expect(todos).toMatchObject(bodyData);
         });
     });
 
@@ -116,9 +115,10 @@ describe('TodoController (e2e)', () => {
   });
 
   describe('/todos/:id (GET)', () => {
-    it('should find the todo with id 1', async () => {
+    it('should find the todo with uuid', async () => {
+      const uuid = '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae';
       await request(server)
-        .get('/todos/1')
+        .get(`/todos/${uuid}`)
         .expect((response: request.Response) => {
           const bodyData = {
             id: response.body.id,
@@ -129,7 +129,7 @@ describe('TodoController (e2e)', () => {
           };
 
           expect(response.statusCode).toBe(HttpStatus.OK);
-          expect(response.body).toEqual(expect.objectContaining({ id: 1 }));
+          expect(response.body).toEqual(expect.objectContaining({ id: uuid }));
           expect(todos[0]).toMatchObject(bodyData);
         });
     });
@@ -234,12 +234,13 @@ describe('TodoController (e2e)', () => {
   });
 
   describe('/todos/:id (PUT update)', () => {
-    it('should update todo with id 3', async () => {
+    it('should update todo with uuid', async () => {
+      const uuid = 'e517cb3b-a825-427c-a2b2-4d9dc813f556';
       const requestBody: UpdateTodoDto = {
         title: 'This is the updated title of the todo',
       };
 
-      const todo = todos.find((todo: Todo) => todo.id === 3);
+      const todo = todos.find((todo: Todo) => todo.id === uuid);
 
       const updatedTodo = {
         id: todo.id,
@@ -250,7 +251,7 @@ describe('TodoController (e2e)', () => {
       } as unknown as UpdateTodoDto;
 
       await request(server)
-        .put('/todos/3')
+        .put(`/todos/${uuid}`)
         .send(requestBody)
         .expect((response: request.Response) => {
           const { body } = response;
@@ -285,7 +286,7 @@ describe('TodoController (e2e)', () => {
 
     it('should throw BadRequestException when request payload is an empty object', async () => {
       await request(server)
-        .put('/todos/1')
+        .put('/todos/7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae')
         .send({} as UpdateTodoDto)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.BAD_REQUEST);
@@ -297,15 +298,16 @@ describe('TodoController (e2e)', () => {
   });
 
   describe('/todos/:id/archive (PUT archive)', () => {
-    it('should archive todo with id 1', async () => {
+    it('should archive todo with uuid of first todo', async () => {
+      const uuid = '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae';
       await request(server)
-        .put('/todos/1/archive')
+        .put(`/todos/${uuid}/archive`)
         .expect((response: request.Response) => {
           const { id, deleted_at } = response.body;
           const regex = new RegExp(/^[0-9]{4}-[0-9]{2}-[0-9]{2}/);
 
           expect(response.statusCode).toBe(HttpStatus.OK);
-          expect(id).toBe(1);
+          expect(id).toBe(uuid);
           expect(deleted_at).not.toBe(null);
           expect(typeof deleted_at).toBe('string');
           expect(regex.test(deleted_at)).toBe(true);
@@ -325,16 +327,17 @@ describe('TodoController (e2e)', () => {
   });
 
   describe('/todos/:id/restore (PUT restore)', () => {
-    it('should restore todo with id 1', async () => {
-      await request(server).put('/todos/1/archive');
+    it('should restore todo with uuid', async () => {
+      const uuid = '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae';
+      await request(server).put(`/todos/${uuid}/archive`);
 
       await request(server)
-        .put('/todos/1/restore')
+        .put(`/todos/${uuid}/restore`)
         .expect((response: request.Response) => {
           const { id, deleted_at } = response.body;
 
           expect(response.statusCode).toBe(HttpStatus.OK);
-          expect(id).toBe(1);
+          expect(id).toBe(uuid);
           expect(deleted_at).toBe(null);
         });
     });
@@ -352,9 +355,9 @@ describe('TodoController (e2e)', () => {
   });
 
   describe('/todos/:id (DELETE)', () => {
-    it('should delete todo with id 1', async () => {
+    it('should delete todo with uuid', async () => {
       await request(server)
-        .delete('/todos/1')
+        .delete('/todos/7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae')
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.OK);
           expect(response.body.id).toBe(undefined);

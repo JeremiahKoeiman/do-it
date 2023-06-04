@@ -22,7 +22,7 @@ export class TodosService {
   }
 
   public async findOne(id: string): Promise<Todo> {
-    const todo = await this.todoRepository.findOne({ where: { id: +id } });
+    const todo = await this.todoRepository.findOne({ where: { id } });
 
     if (!todo) {
       throw new NotFoundException();
@@ -42,7 +42,7 @@ export class TodosService {
     }
 
     const todo = await this.todoRepository.preload({
-      id: +id,
+      id,
       ...updateTodoDto,
     });
 
