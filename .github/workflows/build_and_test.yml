@@ -1,4 +1,4 @@
-name: Run tests
+name: Build and test
 on:
   push:
 
@@ -6,6 +6,27 @@ on:
   workflow_dispatch:
 
 jobs:
+  build-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          cache: 'npm'
+          cache-dependency-path: api/package-lock.json
+
+      - run: npm ci
+        working-directory: api
+        env:
+          NODE_ENV: test
+
+      - name: 'Build api'
+        working-directory: api
+        run: npm run build
+
   end-to-end-tests:
     runs-on: ubuntu-latest
     steps:
