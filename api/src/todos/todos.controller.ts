@@ -20,7 +20,7 @@ import { TodosService } from './todos.service';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { Todo } from './entities/todo.entity';
 import { CreateTodoDto } from './dto/create-todo.dto';
-import { TodoFactory } from '../common/database/factories/todo.factory';
+import { DataFactory } from 'nestjs-seeder';
 
 @ApiTags('Todos')
 @Controller('todos')
@@ -28,7 +28,7 @@ export class TodosController {
   constructor(private readonly todosService: TodosService) {}
 
   @ApiOkResponse({
-    schema: { example: new TodoFactory().create(2) },
+    schema: { example: DataFactory.createForClass(Todo).generate(2) },
   })
   @ApiOkResponse({
     schema: { example: [] },
@@ -39,7 +39,7 @@ export class TodosController {
   }
 
   @ApiOkResponse({
-    schema: { example: new TodoFactory().create(1)[0] },
+    schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
@@ -50,7 +50,7 @@ export class TodosController {
   }
 
   @ApiCreatedResponse({
-    schema: { example: new TodoFactory().create(1)[0] },
+    schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiBadRequestResponse({
     schema: { example: new BadRequestException().getResponse() },
@@ -61,7 +61,7 @@ export class TodosController {
   }
 
   @ApiOkResponse({
-    schema: { example: new TodoFactory().create(1)[0] },
+    schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
@@ -78,7 +78,7 @@ export class TodosController {
   }
 
   @ApiOkResponse({
-    schema: { example: new TodoFactory().create(1)[0] },
+    schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
@@ -89,7 +89,7 @@ export class TodosController {
   }
 
   @ApiOkResponse({
-    schema: { example: new TodoFactory().create(1)[0] },
+    schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
@@ -100,7 +100,7 @@ export class TodosController {
   }
 
   @ApiOkResponse({
-    schema: { example: new TodoFactory().create(1)[0] },
+    schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },

@@ -1,5 +1,4 @@
 import { MigrationInterface, QueryRunner, Table } from 'typeorm';
-import { TodoFactory } from '../factories/todo.factory';
 
 export class CreateTodoTable1681915514582 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
@@ -77,10 +76,6 @@ export class CreateTodoTable1681915514582 implements MigrationInterface {
         ],
       }),
     );
-
-    const todos = new TodoFactory().create(10);
-    console.log(todos);
-    await queryRunner.manager.save(todos);
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {

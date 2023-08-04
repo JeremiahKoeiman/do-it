@@ -12,15 +12,19 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
+import { Factory } from 'nestjs-seeder';
 
 @Entity()
 export class Todo {
+  @Factory((faker) => faker.string.uuid())
   @PrimaryGeneratedColumn('uuid')
   public id: string;
 
+  @Factory((faker) => faker.lorem.sentence())
   @Column()
   public title: string;
 
+  @Factory((faker) => faker.number.int({ min: 1, max: 4 }))
   @Column({
     type: 'enum',
     enum: Priority,
@@ -29,6 +33,7 @@ export class Todo {
   })
   public priority: Priority;
 
+  @Factory((faker) => faker.number.int({ min: 0, max: 1 }))
   @Column({
     type: 'enum',
     enum: Completed,
@@ -37,12 +42,15 @@ export class Todo {
   })
   public completed: Completed;
 
+  @Factory((faker) => faker.lorem.words(10))
   @Column({ nullable: true })
   public description?: string;
 
+  @Factory((faker) => faker.lorem.paragraph())
   @Column({ nullable: true })
   public comment?: string;
 
+  @Factory((faker) => dateToSQLDateTime(faker.date.future()))
   @Column({
     type: 'datetime',
     name: 'deadline',
@@ -50,6 +58,7 @@ export class Todo {
   })
   public deadline?: string;
 
+  @Factory((faker) => dateToSQLDateTime(faker.date.soon()))
   @Column({
     type: 'datetime',
     name: 'reminder',
@@ -57,6 +66,7 @@ export class Todo {
   })
   public reminder?: string;
 
+  @Factory((faker) => dateToSQLDateTime(faker.date.recent()))
   @CreateDateColumn({
     type: 'datetime',
     name: 'created_at',
