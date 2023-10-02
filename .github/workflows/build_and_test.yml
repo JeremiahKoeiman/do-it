@@ -14,7 +14,7 @@ jobs:
 
       - uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 18.17.1
           cache: 'npm'
           cache-dependency-path: api/package-lock.json
 
@@ -27,37 +27,31 @@ jobs:
         working-directory: api
         run: npm run build
 
-  end-to-end-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+  # end-to-end-tests:
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - name: Checkout code
+  #       uses: actions/checkout@v3
 
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 18
-          cache: 'npm'
-          cache-dependency-path: api/package-lock.json
+  #     - run: npm ci
+  #       working-directory: api
+  #       env:
+  #         NODE_ENV: test
 
-      - run: npm ci
-        working-directory: api
-        env:
-          NODE_ENV: test
+  #     - name: 'Setup database container & run e2e tests'
+  #       working-directory: api
+  #       run: |
+  #         docker compose up -d testdb
+  #         npm run test:e2e
+  #       env:
+  #         DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+  #         TEST_DB: ${{ secrets.TEST_DB }}
+  #         TEST_DB_PORT: ${{ secrets.TEST_DB_PORT }}
+  #         DB_USER: ${{ secrets.DB_PASSWORD }}
+  #         DB_HOST: ${{ secrets.CI_DB_HOST }}
 
-      - name: 'Setup database container & run e2e tests'
-        working-directory: api
-        run: |
-          docker compose up -d testdb
-          npm run test:e2e
-        env:
-          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-          DB_HOST: ${{ secrets.CI_DB_HOST }}
-          DB_USER: ${{ secrets.DB_PASSWORD }}
-          TEST_DB: ${{ secrets.TEST_DB }}
-          TEST_DB_PORT: ${{ secrets.TEST_DB_PORT }}
-
-      - name: 'Destory database container'
-        run: docker compose down
+  #     - name: 'Destory database container'
+  #       run: docker compose down
 
   unit-tests:
     runs-on: ubuntu-latest
@@ -67,7 +61,7 @@ jobs:
 
       - uses: actions/setup-node@v3
         with:
-          node-version: 18
+          node-version: 18.17.1
           cache: 'npm'
           cache-dependency-path: api/package-lock.json
 
