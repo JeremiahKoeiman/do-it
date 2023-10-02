@@ -90,14 +90,6 @@ describe('TodoController (e2e)', () => {
       await request(server)
         .get('/todos')
         .expect((response: request.Response) => {
-          const bodyData = response.body.map((item: Todo) => ({
-            id: item.id,
-            title: item.title,
-            description: item.description,
-            priority: item.priority,
-            completed: item.completed,
-          }));
-
           expect(response.statusCode).toBe(HttpStatus.OK);
           expect(response.body.length).toBe(todos.length);
         });
