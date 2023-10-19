@@ -1,6 +1,6 @@
 # DoIt
 
-![Tests](https://github.com/JeremiahKoeiman/do-it/actions/workflows/run_tests.yml/badge.svg?event=push)
+![Tests pipeline status](https://github.com/JeremiahKoeiman/do-it/actions/workflows/run_tests.yml/badge.svg?event=push)
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 

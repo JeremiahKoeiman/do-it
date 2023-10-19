@@ -6,14 +6,14 @@ import {
   ValidationPipe,
 } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { Todo } from '../src/todos/entities/todo.entity';
-import { TodosModule } from '../src/todos/todos.module';
+import { Todo } from '../../../../../../../api/src/todos/entities/todo.entity';
+import { TodosModule } from '../../../../../../../api/src/todos/todos.module';
 import { TypeOrmModule, getRepositoryToken } from '@nestjs/typeorm';
-import { testDataSourceOptions } from '../config/test.ormconfig';
+import { testDataSourceOptions } from '../../../../../../../api/config/test.ormconfig';
 import { Repository } from 'typeorm';
 import * as request from 'supertest';
-import { CreateTodoDto } from '../src/todos/dto/create-todo.dto';
-import { UpdateTodoDto } from '../src/todos/dto/update-todo.dto';
+import { CreateTodoDto } from '../../../../../../../api/src/todos/dto/create-todo.dto';
+import { UpdateTodoDto } from '../../../../../../../api/src/todos/dto/update-todo.dto';
 
 describe('TodoController (e2e)', () => {
   let app: INestApplication;
