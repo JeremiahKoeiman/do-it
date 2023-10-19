@@ -30,7 +30,8 @@
     "migration:up": "npm run typeorm migration:run",
     "migration:down": "npm run typeorm migration:revert",
     "seed": "node dist/src/seeder",
-    "seed:refresh": "node dist/src/seeder --refresh"
+    "seed:refresh": "node dist/src/seeder --refresh",
+    "prepare": "husky install"
   },
   "private": true,
   "config": {
