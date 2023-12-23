@@ -1,16 +1,18 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { TodosModule } from '../../../../../../api/src/todos/todos.module';
 import * as path from 'path';
-import { dataSourceOptions } from '../../../../../../api/config/ormconfig';
-import { testDataSourceOptions } from '../../../../../../api/config/test.ormconfig';
-import { isTestEnvironment } from '../../../../../../api/src/common/util/functions';
+import { isTestEnvironment } from '@api/common/util/functions';
+import { dataSourceOptions } from '@api/config/ormconfig';
+import { testDataSourceOptions } from '@api/config/test.ormconfig';
+import { TodosModule } from '@api/todos/todos.module';
+
+// console.log('yeet', path.resolve(process.cwd(), '.env'));
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      envFilePath: path.resolve(process.cwd(), '../.env')
+      envFilePath: path.resolve(process.cwd(), '.env')
     }),
     TypeOrmModule.forRootAsync({
       useFactory: () => (isTestEnvironment ? testDataSourceOptions : dataSourceOptions)

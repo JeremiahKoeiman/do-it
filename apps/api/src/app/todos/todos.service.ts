@@ -1,20 +1,16 @@
-import {
-  Injectable,
-  NotFoundException,
-  BadRequestException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Todo } from './entities/todo.entity';
 import { Repository } from 'typeorm';
 import { CreateTodoDto } from './dto/create-todo.dto';
 import { UpdateTodoDto } from './dto/update-todo.dto';
-import { isObjectEmpty } from '../common/util/functions';
+import { isObjectEmpty } from '@api/common/util/functions';
 
 @Injectable()
 export class TodosService {
   constructor(
     @InjectRepository(Todo)
-    private readonly todoRepository: Repository<Todo>,
+    private readonly todoRepository: Repository<Todo>
   ) {}
 
   public findAll(): Promise<Todo[]> {
@@ -43,7 +39,7 @@ export class TodosService {
 
     const todo = await this.todoRepository.preload({
       id,
-      ...updateTodoDto,
+      ...updateTodoDto
     });
 
     if (!todo) {
@@ -60,11 +56,7 @@ export class TodosService {
       throw new NotFoundException();
     }
 
-    return this.todoRepository
-      .createQueryBuilder()
-      .where({ id })
-      .withDeleted()
-      .getOne();
+    return this.todoRepository.createQueryBuilder().where({ id }).withDeleted().getOne();
   }
 
   public async restore(id: string): Promise<Todo> {

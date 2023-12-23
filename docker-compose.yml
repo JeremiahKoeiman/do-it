@@ -1,0 +1,41 @@
+version: '3.9'
+services:
+  mysql:
+    container_name: mysql
+    image: mysql
+    restart: always
+    ports:
+      - 3306:3306
+    expose:
+      - '3306'
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+      - MYSQL_DATABASE=${DB_NAME}
+      - MYSQL_TCP_PORT=${DB_PORT}
+      - MYSQL_UNIX_PORT=${DB_PORT}
+      - TZ=Etc/UTC
+      - MYSQL_ROOT_HOST=% # Allows an MYSQL connection from every host. NOT SAFE FOR PRODUCTION! TODO: remove
+
+  testdb:
+    container_name: testdb
+    image: mysql
+    restart: always
+    ports:
+      - 3307:3307
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+      - MYSQL_DATABASE=${DB_NAME}
+      - MYSQL_TCP_PORT=${TEST_DB_PORT}
+      - MYSQL_UNIX_PORT=${TEST_DB_PORT}
+      - TZ=Etc/UTC
+      - MYSQL_ROOT_HOST=% # Allows an MYSQL connection from every host. NOT SAFE FOR PRODUCTION! TODO: remove
+
+  phpmyadmin:
+    container_name: phpmyadmin
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8080:80
+    environment:
+      - PMA_HOST=${PMA_HOST}
+      - PMA_PORT=${DB_PORT}

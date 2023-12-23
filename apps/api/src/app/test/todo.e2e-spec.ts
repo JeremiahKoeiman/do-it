@@ -1,19 +1,13 @@
-import {
-  BadRequestException,
-  HttpStatus,
-  INestApplication,
-  NotFoundException,
-  ValidationPipe,
-} from '@nestjs/common';
+import { BadRequestException, HttpStatus, INestApplication, NotFoundException, ValidationPipe } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
-import { Todo } from '../../../../../../../api/src/todos/entities/todo.entity';
-import { TodosModule } from '../../../../../../../api/src/todos/todos.module';
 import { TypeOrmModule, getRepositoryToken } from '@nestjs/typeorm';
-import { testDataSourceOptions } from '../../../../../../../api/config/test.ormconfig';
 import { Repository } from 'typeorm';
-import * as request from 'supertest';
-import { CreateTodoDto } from '../../../../../../../api/src/todos/dto/create-todo.dto';
-import { UpdateTodoDto } from '../../../../../../../api/src/todos/dto/update-todo.dto';
+import request from 'supertest';
+import { testDataSourceOptions } from '@api/config/test.ormconfig';
+import { CreateTodoDto } from '@api/todos/dto/create-todo.dto';
+import { UpdateTodoDto } from '@api/todos/dto/update-todo.dto';
+import { Todo } from '@api/todos/entities/todo.entity';
+import { TodosModule } from '@api/todos/todos.module';
 
 describe('TodoController (e2e)', () => {
   let app: INestApplication;
@@ -27,39 +21,39 @@ describe('TodoController (e2e)', () => {
       title: 'title 1',
       description: 'description 1',
       priority: 2,
-      completed: 0,
+      completed: 0
     }),
     new Todo({
       id: 'b2309a6a-1f9f-479f-83c2-ecfe13a93476',
       title: 'title 2',
       description: 'description 2',
       priority: 2,
-      completed: 0,
+      completed: 0
     }),
     new Todo({
       id: 'e517cb3b-a825-427c-a2b2-4d9dc813f556',
       title: 'title 3',
       description: 'description 3',
       priority: 2,
-      completed: 0,
+      completed: 0
     }),
     new Todo({
       id: '122e2d95-efee-4fb3-9038-1e3ffe972fc2',
       title: 'title 4',
       description: 'description 4',
       priority: 2,
-      completed: 0,
-    }),
+      completed: 0
+    })
   ];
 
   beforeAll(async () => {
     moduleFixture = await Test.createTestingModule({
       imports: [
         TypeOrmModule.forRootAsync({
-          useFactory: () => testDataSourceOptions,
+          useFactory: () => testDataSourceOptions
         }),
-        TodosModule,
-      ],
+        TodosModule
+      ]
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -68,8 +62,8 @@ describe('TodoController (e2e)', () => {
         whitelist: true,
         forbidNonWhitelisted: true,
         transform: true,
-        disableErrorMessages: false,
-      }),
+        disableErrorMessages: false
+      })
     );
     await app.init();
 
@@ -117,7 +111,7 @@ describe('TodoController (e2e)', () => {
             title: response.body.title,
             description: response.body.description,
             priority: response.body.priority,
-            completed: response.body.completed,
+            completed: response.body.completed
           };
 
           expect(response.statusCode).toBe(HttpStatus.OK);
@@ -131,9 +125,7 @@ describe('TodoController (e2e)', () => {
         .get('/todos/100')
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
-          expect(response.body).toStrictEqual(
-            new NotFoundException().getResponse(),
-          );
+          expect(response.body).toStrictEqual(new NotFoundException().getResponse());
         });
     });
   });
@@ -144,7 +136,7 @@ describe('TodoController (e2e)', () => {
         title: 'new todo',
         priority: 1,
         completed: 0,
-        description: 'This is a newly created todo',
+        description: 'This is a newly created todo'
       };
 
       await request(server)
@@ -169,13 +161,13 @@ describe('TodoController (e2e)', () => {
         priority: 1,
         completed: 0,
         description: 'This is a newly created todo',
-        yeet: "This is an invalid property that doesn't exists on dto",
+        yeet: "This is an invalid property that doesn't exists on dto"
       } as unknown as CreateTodoDto;
 
       const errorMsg = {
         statusCode: 400,
         message: ['property yeet should not exist'],
-        error: 'Bad Request',
+        error: 'Bad Request'
       };
 
       await request(server)
@@ -199,13 +191,13 @@ describe('TodoController (e2e)', () => {
         title: 12,
         priority: 1,
         completed: 0,
-        description: 'This is a newly created todo',
+        description: 'This is a newly created todo'
       } as unknown as CreateTodoDto;
 
       const errorMsg = {
         statusCode: 400,
         message: ['title must be a string'],
-        error: 'Bad Request',
+        error: 'Bad Request'
       };
 
       await request(server)
@@ -229,7 +221,7 @@ describe('TodoController (e2e)', () => {
     it('should update todo with uuid', async () => {
       const uuid = 'e517cb3b-a825-427c-a2b2-4d9dc813f556';
       const requestBody: UpdateTodoDto = {
-        title: 'This is the updated title of the todo',
+        title: 'This is the updated title of the todo'
       };
 
       const todo = todos.find((todo: Todo) => todo.id === uuid);
@@ -239,7 +231,7 @@ describe('TodoController (e2e)', () => {
         title: requestBody.title,
         description: todo.description,
         completed: todo.completed,
-        priority: todo.priority,
+        priority: todo.priority
       } as unknown as UpdateTodoDto;
 
       await request(server)
@@ -252,7 +244,7 @@ describe('TodoController (e2e)', () => {
             title: body.title,
             completed: body.completed,
             priority: body.priority,
-            description: body.description,
+            description: body.description
           } as unknown as Todo;
 
           expect(response.statusCode).toBe(HttpStatus.OK);
@@ -262,7 +254,7 @@ describe('TodoController (e2e)', () => {
 
     it("should throw NotFoundException when todo with id isn't found", async () => {
       const requestBody: UpdateTodoDto = {
-        title: "This todo doesn't exists",
+        title: "This todo doesn't exists"
       };
 
       await request(server)
@@ -270,9 +262,7 @@ describe('TodoController (e2e)', () => {
         .send(requestBody)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
-          expect(response.body).toStrictEqual(
-            new NotFoundException().getResponse(),
-          );
+          expect(response.body).toStrictEqual(new NotFoundException().getResponse());
         });
     });
 
@@ -282,9 +272,7 @@ describe('TodoController (e2e)', () => {
         .send({} as UpdateTodoDto)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.BAD_REQUEST);
-          expect(response.body).toStrictEqual(
-            new BadRequestException().getResponse(),
-          );
+          expect(response.body).toStrictEqual(new BadRequestException().getResponse());
         });
     });
   });
@@ -311,9 +299,7 @@ describe('TodoController (e2e)', () => {
         .put('/todos/100/archive')
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
-          expect(response.body).toStrictEqual(
-            new NotFoundException().getResponse(),
-          );
+          expect(response.body).toStrictEqual(new NotFoundException().getResponse());
         });
     });
   });
@@ -339,9 +325,7 @@ describe('TodoController (e2e)', () => {
         .put('/todos/100/restore')
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
-          expect(response.body).toStrictEqual(
-            new NotFoundException().getResponse(),
-          );
+          expect(response.body).toStrictEqual(new NotFoundException().getResponse());
         });
     });
   });
@@ -362,9 +346,7 @@ describe('TodoController (e2e)', () => {
         .delete('/todos/100')
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
-          expect(response.body).toStrictEqual(
-            new NotFoundException().getResponse(),
-          );
+          expect(response.body).toStrictEqual(new NotFoundException().getResponse());
         });
     });
   });

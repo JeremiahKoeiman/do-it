@@ -1,7 +1,7 @@
+import { Completed, Priority } from '@api/common/util/types';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsDate, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
-import { Priority, Completed } from '../../common/util/types';
 
 export class CreateTodoDto {
   @IsString()

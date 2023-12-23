@@ -1,8 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
-import { AppModule } from './app/app.module';
+import { AppModule } from '@api/app.module';
 import { ValidationPipe } from '@nestjs/common';
-import { isProdEnvironment } from '../../../../../api/src/common/util/functions';
+import { isProdEnvironment } from '@api/common/util/functions';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);

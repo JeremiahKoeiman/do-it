@@ -1,12 +1,9 @@
 export function dateToSQLDateTime(value?: string | Date | undefined): string {
-  return new Date(value != undefined ? value : Date.now())
-    .toISOString()
-    .slice(0, 19)
-    .replace('T', ' ');
+  return new Date(value != undefined ? value : Date.now()).toISOString().slice(0, 19).replace('T', ' ');
 }
 
 // eslint-disable-next-line @typescript-eslint/consistent-indexed-object-style, @typescript-eslint/no-explicit-any
-export function isObjectEmpty(obj: { [k: string]: any }): boolean {
+export function isObjectEmpty<T>(obj: T): boolean {
   return Object.keys(obj).length === 0;
 }
 
