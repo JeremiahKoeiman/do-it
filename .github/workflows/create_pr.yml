@@ -3,7 +3,6 @@ on:
   push:
     branches-ignore:
       - 'master'
-      - 'develop'
 
 jobs:
   pull-request:
@@ -38,7 +37,7 @@ jobs:
               owner: owner,
               repo: repo,
               head: owner + ":" + '${{ steps.branch.outputs.branch }}',
-              base: 'develop',
+              base: 'master',
               state: 'open',
             });
 
@@ -48,7 +47,7 @@ jobs:
                 owner: owner,
                 repo: repo,
                 head: context.ref,
-                base: 'develop',
+                base: 'master',
                 body: [
                   'Resolve ${{ steps.ticket.outputs.ticket }}',
                 ].join('\n'),

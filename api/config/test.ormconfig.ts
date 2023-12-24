@@ -4,7 +4,7 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 
 export const testDataSourceOptions: DataSourceOptions = {
-  type: 'mariadb',
+  type: 'mysql',
   host: process.env.DB_HOST,
   port: +process.env.TEST_DB_PORT,
   username: process.env.DB_USER,
