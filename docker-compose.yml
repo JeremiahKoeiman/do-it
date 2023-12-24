@@ -1,27 +1,29 @@
 version: '3.9'
 services:
-  mariadb:
-    container_name: mariadb
-    image: mariadb
+  mysql:
+    container_name: mysql
+    image: mysql
     restart: always
     ports:
       - 3306:3306
     expose:
       - '3306'
     environment:
-      - MARIADB_ROOT_PASSWORD=${DB_PASSWORD}
-      - MARIADB_DATABASE=${DB_NAME}
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+      - MYSQL_DATABASE=${DB_NAME}
+      - MYSQL_TCP_PORT=${DB_PORT}
+      - MYSQL_UNIX_PORT=${DB_PORT}
       - TZ=Etc/UTC
 
   testdb:
     container_name: testdb
-    image: mariadb
+    image: mysql
     restart: always
     ports:
       - 3307:3307
     environment:
-      - MARIADB_ROOT_PASSWORD=${DB_PASSWORD}
-      - MARIADB_DATABASE=${TEST_DB}
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+      - MYSQL_DATABASE=${TEST_DB}
       - MYSQL_TCP_PORT=${TEST_DB_PORT}
       - MYSQL_UNIX_PORT=${TEST_DB_PORT}
       - TZ=Etc/UTC
