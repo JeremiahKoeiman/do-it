@@ -21,7 +21,7 @@
     "test:e2e:watch": "npx cross-env NODE_ENV=test jest --config ./test/jest-e2e.json --watch",
     "typeorm": "npx typeorm-ts-node-commonjs -d ./config/ormconfig.ts",
     "migration:generate": "npm run typeorm -- migration:generate",
-    "migration:create": "npm run typeorm -- migration:create",
+    "migration:create": "npx typeorm-ts-node-commonjs migration:create",
     "migration:up": "npm run typeorm migration:run",
     "migration:down": "npm run typeorm migration:revert",
     "seed": "node dist/src/seeder",

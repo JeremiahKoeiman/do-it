@@ -225,7 +225,7 @@ describe('TodoController (e2e)', () => {
     });
   });
 
-  describe('/todos/:id (PUT update)', () => {
+  describe('/todos/:id (PATCH update)', () => {
     it('should update todo with uuid', async () => {
       const uuid = 'e517cb3b-a825-427c-a2b2-4d9dc813f556';
       const requestBody: UpdateTodoDto = {
@@ -243,7 +243,7 @@ describe('TodoController (e2e)', () => {
       } as unknown as UpdateTodoDto;
 
       await request(server)
-        .put(`/todos/${uuid}`)
+        .patch(`/todos/${uuid}`)
         .send(requestBody)
         .expect((response: request.Response) => {
           const { body } = response;
@@ -266,7 +266,7 @@ describe('TodoController (e2e)', () => {
       };
 
       await request(server)
-        .put('/todos/30')
+        .patch('/todos/30')
         .send(requestBody)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
@@ -278,7 +278,7 @@ describe('TodoController (e2e)', () => {
 
     it('should throw BadRequestException when request payload is an empty object', async () => {
       await request(server)
-        .put('/todos/7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae')
+        .patch('/todos/7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae')
         .send({} as UpdateTodoDto)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.BAD_REQUEST);
@@ -289,11 +289,11 @@ describe('TodoController (e2e)', () => {
     });
   });
 
-  describe('/todos/:id/archive (PUT archive)', () => {
+  describe('/todos/:id/archive (PATCH archive)', () => {
     it('should archive todo with uuid of first todo', async () => {
       const uuid = '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae';
       await request(server)
-        .put(`/todos/${uuid}/archive`)
+        .patch(`/todos/${uuid}/archive`)
         .expect((response: request.Response) => {
           const { id, deleted_at } = response.body;
           const regex = new RegExp(/^[0-9]{4}-[0-9]{2}-[0-9]{2}/);
@@ -308,7 +308,7 @@ describe('TodoController (e2e)', () => {
 
     it('should throw NotFoundException when a todo is not found', async () => {
       await request(server)
-        .put('/todos/100/archive')
+        .patch('/todos/100/archive')
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(
@@ -318,13 +318,13 @@ describe('TodoController (e2e)', () => {
     });
   });
 
-  describe('/todos/:id/restore (PUT restore)', () => {
+  describe('/todos/:id/restore (PATCH restore)', () => {
     it('should restore todo with uuid', async () => {
       const uuid = '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae';
-      await request(server).put(`/todos/${uuid}/archive`);
+      await request(server).patch(`/todos/${uuid}/archive`);
 
       await request(server)
-        .put(`/todos/${uuid}/restore`)
+        .patch(`/todos/${uuid}/restore`)
         .expect((response: request.Response) => {
           const { id, deleted_at } = response.body;
 
@@ -336,7 +336,7 @@ describe('TodoController (e2e)', () => {
 
     it('should throw NotFoundException when a todo is not found', async () => {
       await request(server)
-        .put('/todos/100/restore')
+        .patch('/todos/100/restore')
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(
