@@ -5,6 +5,8 @@ import { dataSourceOptions } from '../config/ormconfig';
 import { testDataSourceOptions } from '../config/test.ormconfig';
 import { isTestEnvironment } from './common/util/functions';
 import { Todo } from './todos/entities/todo.entity';
+import { Label } from './labels/entities/label.entity';
+import { LabelSeeder } from './common/database/seeders/label.seeder';
 
 seeder({
   imports: [
@@ -12,6 +14,6 @@ seeder({
       useFactory: () =>
         isTestEnvironment ? testDataSourceOptions : dataSourceOptions,
     }),
-    TypeOrmModule.forFeature([Todo]),
+    TypeOrmModule.forFeature([Todo, Label]),
   ],
-}).run([TodoSeeder]);
+}).run([TodoSeeder, LabelSeeder]);

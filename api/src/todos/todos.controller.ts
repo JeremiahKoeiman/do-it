@@ -27,39 +27,34 @@ import { DataFactory } from 'nestjs-seeder';
 export class TodosController {
   constructor(private readonly todosService: TodosService) {}
 
-  @ApiOkResponse({
-    schema: { example: DataFactory.createForClass(Todo).generate(2) },
-  })
-  @ApiOkResponse({
-    schema: { example: [] },
-  })
   @Get()
   public findAll(): Promise<Todo[]> {
     return this.todosService.findAll();
   }
 
+  @Get(':id')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
   })
-  @Get(':id')
   public findOne(@Param('id') id: string): Promise<Todo> {
     return this.todosService.findOne(id);
   }
 
+  @Post()
   @ApiCreatedResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiBadRequestResponse({
     schema: { example: new BadRequestException().getResponse() },
   })
-  @Post()
   public create(@Body() createTodoDto: CreateTodoDto): Promise<Todo> {
     return this.todosService.create(createTodoDto);
   }
 
+  @Put(':id')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
@@ -69,7 +64,6 @@ export class TodosController {
   @ApiBadRequestResponse({
     schema: { example: new BadRequestException().getResponse() },
   })
-  @Put(':id')
   public update(
     @Param('id') id: string,
     @Body() updateTodoDto: UpdateTodoDto,
@@ -77,35 +71,35 @@ export class TodosController {
     return this.todosService.update(id, updateTodoDto);
   }
 
+  @Put(':id/archive')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
   })
-  @Put(':id/archive')
   public archive(@Param('id') id: string): Promise<Todo> {
     return this.todosService.archive(id);
   }
 
+  @Put(':id/restore')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
   })
-  @Put(':id/restore')
   public restore(@Param('id') id: string): Promise<Todo> {
     return this.todosService.restore(id);
   }
 
+  @Delete(':id')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
   @ApiNotFoundResponse({
     schema: { example: new NotFoundException().getResponse() },
   })
-  @Delete(':id')
   public remove(@Param('id') id: string): Promise<Todo> {
     return this.todosService.remove(id);
   }
