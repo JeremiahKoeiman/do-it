@@ -14,4 +14,5 @@ export const testDataSourceOptions: DataSourceOptions = {
   migrations: ['src/common/database/migrations/*.ts'],
   synchronize: true,
   dropSchema: true,
+  migrationsRun: true,
 };

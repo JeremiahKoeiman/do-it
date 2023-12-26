@@ -12,7 +12,8 @@ export const dataSourceOptions: DataSourceOptions = {
   database: process.env.DB_NAME,
   entities: ['dist/**/*.entity.js'],
   migrations: ['dist/src/common/database/migrations/*.js'],
-  logging: true, //TODO: disable for production
+  logging: true, //TODO: disable for production,
+  migrationsRun: true,
 };
 
 const dataSource = new DataSource(dataSourceOptions);

@@ -12,7 +12,7 @@ export class TodoSeeder implements Seeder {
   ) {}
 
   public async seed(): Promise<Todo[]> {
-    const todos = DataFactory.createForClass(Todo).generate(10);
+    const todos = DataFactory.createForClass(Todo).generate(20);
     return this.todoRepository.save(todos);
   }
 

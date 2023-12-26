@@ -6,6 +6,7 @@ import * as path from 'path';
 import { dataSourceOptions } from '../config/ormconfig';
 import { testDataSourceOptions } from '../config/test.ormconfig';
 import { isTestEnvironment } from './common/util/functions';
+import { LabelsModule } from './labels/labels.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { isTestEnvironment } from './common/util/functions';
         isTestEnvironment ? testDataSourceOptions : dataSourceOptions,
     }),
     TodosModule,
+    LabelsModule,
   ],
 })
 export class AppModule {}

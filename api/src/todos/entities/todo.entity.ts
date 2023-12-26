@@ -9,19 +9,15 @@ import {
   CreateDateColumn,
   DeleteDateColumn,
   Entity,
-  PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { Factory } from 'nestjs-seeder';
+import { BaseEntity } from '../../base';
 
 @Entity()
-export class Todo {
-  @Factory((faker) => faker.string.uuid())
-  @PrimaryGeneratedColumn('uuid')
-  public id: string;
-
+export class Todo extends BaseEntity {
   @Factory((faker) => faker.lorem.sentence())
-  @Column()
+  @Column('varchar', { length: 255 })
   public title: string;
 
   @Factory((faker) => faker.number.int({ min: 1, max: 4 }))
@@ -43,11 +39,11 @@ export class Todo {
   public completed: Completed;
 
   @Factory((faker) => faker.lorem.words(10))
-  @Column({ nullable: true })
+  @Column('varchar', { length: 500, nullable: true })
   public description?: string;
 
   @Factory((faker) => faker.lorem.paragraph())
-  @Column({ nullable: true })
+  @Column('longtext', { nullable: true })
   public comment?: string;
 
   @Factory((faker) => dateToSQLDateTime(faker.date.future()))
@@ -89,6 +85,7 @@ export class Todo {
   public deleted_at?: string;
 
   constructor(partial: Partial<Todo>) {
+    super();
     Object.assign(this, partial);
   }
 
