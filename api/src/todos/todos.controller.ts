@@ -6,6 +6,7 @@ import {
   Get,
   NotFoundException,
   Param,
+  Patch,
   Post,
   Put,
 } from '@nestjs/common';
@@ -54,7 +55,7 @@ export class TodosController {
     return this.todosService.create(createTodoDto);
   }
 
-  @Put(':id')
+  @Patch(':id')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
@@ -71,7 +72,7 @@ export class TodosController {
     return this.todosService.update(id, updateTodoDto);
   }
 
-  @Put(':id/archive')
+  @Patch(':id/archive')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })
@@ -82,7 +83,7 @@ export class TodosController {
     return this.todosService.archive(id);
   }
 
-  @Put(':id/restore')
+  @Patch(':id/restore')
   @ApiOkResponse({
     schema: { example: DataFactory.createForClass(Todo).generate(1)[0] },
   })

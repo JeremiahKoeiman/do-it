@@ -1,16 +1,6 @@
 import { dateToSQLDateTime } from '../../common/util/functions';
 import { Completed, Priority } from '../../common/util/types';
-import {
-  BeforeInsert,
-  BeforeRecover,
-  BeforeSoftRemove,
-  BeforeUpdate,
-  Column,
-  CreateDateColumn,
-  DeleteDateColumn,
-  Entity,
-  UpdateDateColumn,
-} from 'typeorm';
+import { Column, Entity } from 'typeorm';
 import { Factory } from 'nestjs-seeder';
 import { BaseEntity } from '../../base';
 
@@ -62,50 +52,8 @@ export class Todo extends BaseEntity {
   })
   public reminder?: string;
 
-  @Factory((faker) => dateToSQLDateTime(faker.date.recent()))
-  @CreateDateColumn({
-    type: 'datetime',
-    name: 'created_at',
-    nullable: false,
-  })
-  public created_at: string;
-
-  @UpdateDateColumn({
-    type: 'datetime',
-    name: 'updated_at',
-    nullable: true,
-  })
-  public updated_at?: string;
-
-  @DeleteDateColumn({
-    type: 'datetime',
-    name: 'deleted_at',
-    nullable: true,
-  })
-  public deleted_at?: string;
-
   constructor(partial: Partial<Todo>) {
     super();
     Object.assign(this, partial);
-  }
-
-  @BeforeInsert()
-  public insertCreatedAt(): void {
-    this.created_at = dateToSQLDateTime();
-  }
-
-  @BeforeUpdate()
-  public updateUpdatedAt(): void {
-    this.updated_at = dateToSQLDateTime();
-  }
-
-  @BeforeSoftRemove()
-  public updateDeletedAt(): void {
-    this.deleted_at = dateToSQLDateTime();
-  }
-
-  @BeforeRecover()
-  public resetDeletedAt(): void {
-    this.deleted_at = undefined;
   }
 }
