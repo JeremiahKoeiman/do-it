@@ -13,7 +13,6 @@ export const dataSourceOptions: DataSourceOptions = {
   entities: ['dist/**/*.entity.js'],
   migrations: ['dist/src/common/database/migrations/*.js'],
   logging: true, //TODO: disable for production,
-  migrationsRun: true,
 };
 
 const dataSource = new DataSource(dataSourceOptions);

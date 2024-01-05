@@ -1,5 +1,6 @@
 module.exports = {
   preset: 'ts-jest',
+  clearMocks: true,
   verbose: true,
   moduleFileExtensions: ['js', 'json', 'ts'],
   moduleDirectories: ['node_modules', 'src'],

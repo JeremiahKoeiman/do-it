@@ -72,7 +72,11 @@ describe('LabelController (e2e)', () => {
   });
 
   afterEach(async () => {
-    await repository.clear();
+    await repository.createQueryBuilder().delete().from(Label).execute();
+  });
+
+  afterAll(async () => {
+    await app.close();
   });
 
   describe('/labels (GET)', () => {
@@ -285,9 +289,5 @@ describe('LabelController (e2e)', () => {
           );
         });
     });
-  });
-
-  afterAll(async () => {
-    await app.close();
   });
 });

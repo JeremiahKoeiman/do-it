@@ -23,20 +23,20 @@ export class CreateProjectsTable1703622095617 implements MigrationInterface {
             isNullable: false,
           },
           {
-            name: 'created_at',
+            name: 'createdAt',
             isNullable: false,
             type: 'datetime',
           },
           {
-            name: 'updated_at',
+            name: 'updatedAt',
             isNullable: true,
             type: 'datetime',
           },
           {
-            name: 'deleted_at',
+            name: 'deletedAt',
             isNullable: true,
             type: 'datetime',
-          }
+          },
         ],
       }),
     );

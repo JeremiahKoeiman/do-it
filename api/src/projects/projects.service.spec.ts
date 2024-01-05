@@ -5,11 +5,15 @@ import { DeepMocked, createMock } from '@golevelup/ts-jest';
 import { Repository } from 'typeorm';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { Section } from '../section/entities/section.entity';
+import { CreateSectionDto } from '../section/dto/create-section.dto';
 
 describe('ProjectsService', () => {
   let service: ProjectsService;
-  let mockRepository: DeepMocked<Repository<Project>> =
+  let mockProjectRepository: DeepMocked<Repository<Project>> =
     createMock<Repository<Project>>();
+  let mockSectionRepository: DeepMocked<Repository<Section>> =
+    createMock<Repository<Section>>();
 
   const projects = [
     new Project({
@@ -36,7 +40,11 @@ describe('ProjectsService', () => {
         ProjectsService,
         {
           provide: getRepositoryToken(Project),
-          useValue: mockRepository,
+          useValue: mockProjectRepository,
+        },
+        {
+          provide: getRepositoryToken(Section),
+          useValue: mockSectionRepository,
         },
       ],
     }).compile();
@@ -51,12 +59,12 @@ describe('ProjectsService', () => {
   describe('findAll', () => {
     it('should call findAll on repository', async () => {
       await service.findAll();
-      expect(mockRepository.find).toHaveBeenCalled();
+      expect(mockProjectRepository.find).toHaveBeenCalled();
     });
 
     it('should return an array of projects', async () => {
       jest
-        .spyOn(mockRepository, 'find')
+        .spyOn(mockProjectRepository, 'find')
         .mockReturnValueOnce(Promise.resolve(projects));
       expect(await service.findAll()).toBe(projects);
     });
@@ -69,10 +77,10 @@ describe('ProjectsService', () => {
       await service.findOne(id);
 
       jest
-        .spyOn(mockRepository, 'findOne')
+        .spyOn(mockProjectRepository, 'findOne')
         .mockReturnValueOnce(Promise.resolve(projectToFind));
 
-      expect(mockRepository.findOne).toHaveBeenCalledWith({
+      expect(mockProjectRepository.findOne).toHaveBeenCalledWith({
         where: { id },
       });
     });
@@ -100,15 +108,15 @@ describe('ProjectsService', () => {
     });
   });
 
-  describe('create', () => {
-    it('should call create on repository and save the created project', async () => {
+  describe('createProject', () => {
+    it('should call createProject on repository and save the created project', async () => {
       const project = new Project({
         id: 'c4f2bde1-3994-49df-ba01-8a1e657ff05b',
         name: 'title 5',
       });
-      await service.create(project);
-      expect(mockRepository.create).toHaveBeenCalledWith(project);
-      expect(mockRepository.save).toHaveBeenCalledWith(project);
+      await service.createProject(project);
+      expect(mockProjectRepository.create).toHaveBeenCalledWith(project);
+      expect(mockProjectRepository.save).toHaveBeenCalledWith(project);
     });
 
     it('should create a new project', async () => {
@@ -118,10 +126,10 @@ describe('ProjectsService', () => {
       });
 
       jest
-        .spyOn(mockRepository, 'save')
+        .spyOn(mockProjectRepository, 'save')
         .mockReturnValueOnce(Promise.resolve(project));
 
-      expect(await service.create(project)).toBe(project);
+      expect(await service.createProject(project)).toBe(project);
     });
   });
 
@@ -146,14 +154,14 @@ describe('ProjectsService', () => {
       const id = '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae';
       const updatedName = { name: 'updated title' };
       await service.update(id, updatedName);
-      expect(mockRepository.preload).toHaveBeenCalledWith({
+      expect(mockProjectRepository.preload).toHaveBeenCalledWith({
         id,
         ...updatedName,
       });
     });
 
     it('should throw not found error when project is not found', async () => {
-      mockRepository.preload = jest.fn().mockReturnValueOnce(undefined);
+      mockProjectRepository.preload = jest.fn().mockReturnValueOnce(undefined);
 
       try {
         await service.update('f91187c1-c41b-4e92-a18e-957455785b0b', {
@@ -171,32 +179,27 @@ describe('ProjectsService', () => {
     });
 
     it('should save the updated project', async () => {
-      const project = new Project({
-        id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
-        name: 'title 5',
-      });
-
       const updatedProject = new Project({
         id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
         name: 'updated title',
       });
 
       jest
-        .spyOn(mockRepository, 'preload')
-        .mockReturnValueOnce(Promise.resolve(project));
+        .spyOn(mockProjectRepository, 'preload')
+        .mockReturnValueOnce(Promise.resolve(updatedProject));
 
       const updatedName = { name: 'updated title' };
       await service.update('3a93a7f6-799c-4c43-a836-89c5c7d33fef', updatedName);
-      expect(mockRepository.save).toHaveBeenCalledWith(updatedProject);
+      expect(mockProjectRepository.save).toHaveBeenCalledWith(updatedProject);
     });
   });
 
   describe('archive', () => {
     it('should call softDelete method on repository with specific uuid', async () => {
       await service.archive('b2309a6a-1f9f-479f-83c2-ecfe13a93476');
-      expect(mockRepository.softDelete).toHaveBeenCalledWith(
-        'b2309a6a-1f9f-479f-83c2-ecfe13a93476',
-      );
+      expect(mockProjectRepository.softDelete).toHaveBeenCalledWith({
+        id: 'b2309a6a-1f9f-479f-83c2-ecfe13a93476',
+      });
     });
 
     it('shoud throw NotFoundException when no row is affected', async () => {
@@ -228,24 +231,27 @@ describe('ProjectsService', () => {
         getOne: jest.fn().mockReturnValue(archivedProject),
       } as any;
 
-      mockRepository.createQueryBuilder = jest
+      mockProjectRepository.createQueryBuilder = jest
         .fn()
         .mockReturnValue(mockQueryBuilder);
 
       await service.archive(id);
 
-      expect(mockRepository.createQueryBuilder).toHaveBeenCalled();
-      expect(mockRepository.createQueryBuilder).toHaveReturnedWith(
+      expect(mockProjectRepository.createQueryBuilder).toHaveBeenCalled();
+      expect(mockProjectRepository.createQueryBuilder).toHaveReturnedWith(
         mockQueryBuilder,
       );
-      expect(mockRepository.createQueryBuilder().where).toHaveBeenCalledWith({
+      expect(
+        mockProjectRepository.createQueryBuilder().where,
+      ).toHaveBeenCalledWith({
         id,
       });
       expect(
-        mockRepository.createQueryBuilder().where({ id }).withDeleted,
+        mockProjectRepository.createQueryBuilder().where({ id }).withDeleted,
       ).toHaveBeenCalled();
       expect(
-        mockRepository.createQueryBuilder().where({ id }).withDeleted().getOne,
+        mockProjectRepository.createQueryBuilder().where({ id }).withDeleted()
+          .getOne,
       ).toHaveBeenCalled();
       expect(mockQueryBuilder.getOne()).toBe(archivedProject);
     });
@@ -255,7 +261,7 @@ describe('ProjectsService', () => {
     it('should call restore method on repository with specific uuid', async () => {
       const uuid = 'b2309a6a-1f9f-479f-83c2-ecfe13a93476';
       await service.restore(uuid);
-      expect(mockRepository.restore).toHaveBeenCalledWith(uuid);
+      expect(mockProjectRepository.restore).toHaveBeenCalledWith({ id: uuid });
     });
 
     it('shoud throw NotFoundException when no row is affected', async () => {
@@ -282,15 +288,113 @@ describe('ProjectsService', () => {
     });
   });
 
-  describe('remove', () => {
-    it('should remove the selected project', async () => {
+  describe('deleteProject', () => {
+    it('should deleteProject the selected project', async () => {
       const uuid = 'b2309a6a-1f9f-479f-83c2-ecfe13a93476';
       const mockFn = jest.fn();
       service.findOne = mockFn;
 
-      await service.remove(uuid);
+      await service.deleteProject(uuid);
       expect(service.findOne).toHaveBeenCalledWith(uuid);
-      expect(mockRepository.remove).toHaveBeenCalledWith(mockFn(uuid));
+      expect(mockProjectRepository.remove).toHaveBeenCalledWith(mockFn(uuid));
+    });
+  });
+
+  describe('getSectionsFromProject', () => {
+    it('should call findOne method on repository', async () => {
+      const id = '122e2d95-efee-4fb3-9038-1e3ffe972fc2';
+      const projectToFind = projects.find((projects) => projects.id === id);
+      await service.getSectionsFromProject(id);
+
+      jest
+        .spyOn(mockProjectRepository, 'findOne')
+        .mockReturnValueOnce(Promise.resolve(projectToFind));
+
+      expect(mockProjectRepository.findOne).toHaveBeenCalledWith({
+        where: { id },
+        relations: {
+          sections: true,
+        },
+      });
+    });
+
+    it('should throw NotFoundException when project does not exists', async () => {
+      jest
+        .spyOn(service, 'getSectionsFromProject')
+        .mockReturnValueOnce(undefined);
+
+      try {
+        await service.getSectionsFromProject('5');
+      } catch (error) {
+        expect(error).toBeInstanceOf(NotFoundException);
+        expect(error).toThrow(
+          expect.objectContaining({
+            response: { statusCode: 404, message: 'Not Found' },
+            status: 404,
+          }),
+        );
+      }
+    });
+
+    it('should return the project with uuid 122e2d95-efee-4fb3-9038-1e3ffe972fc2', async () => {
+      expect(
+        await service.getSectionsFromProject(
+          '122e2d95-efee-4fb3-9038-1e3ffe972fc2',
+        ),
+      ).toBe(projects[3]);
+    });
+  });
+
+  describe('createSectionForProject', () => {
+    it('should throw BadRequestException when object is empty', async () => {
+      jest
+        .spyOn(service, 'createSectionForProject')
+        .mockResolvedValue({} as any);
+
+      try {
+        await service.createSectionForProject(
+          '7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae',
+          {} as CreateSectionDto,
+        );
+      } catch (error) {
+        expect(error).toBeInstanceOf(BadRequestException);
+        expect(error).toThrow(
+          expect.objectContaining({
+            response: { statusCode: 400, message: 'Bad Request' },
+            status: 400,
+          }),
+        );
+      }
+    });
+
+    it('should call createSectionForProject on service and save the created section for that project', async () => {
+      const section = new Section({
+        id: 'c4f2bde1-3994-49df-ba01-8a1e657ff05b',
+        name: 'title 5',
+      });
+      await service.createSectionForProject(projects[0].id, section);
+      expect(mockProjectRepository.findOne).toHaveBeenCalledWith({
+        where: { id: projects[0].id },
+      });
+      expect(mockSectionRepository.save).toHaveBeenCalledWith({
+        ...section,
+        project: projects[0],
+      });
+    });
+
+    it('should create a new section', async () => {
+      const section = new Section({
+        id: 'f91187c1-c41b-4e92-a18e-957455785b0b',
+        name: 'title 5',
+      });
+
+      jest
+        .spyOn(mockSectionRepository, 'save')
+        .mockReturnValueOnce(Promise.resolve(section));
+
+      expect(
+        await service.createSectionForProject(projects[0].id, section),
+      ).toBe(section);
     });
   });
 });

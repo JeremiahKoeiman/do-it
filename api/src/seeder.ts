@@ -9,6 +9,7 @@ import { Label } from './labels/entities/label.entity';
 import { LabelSeeder } from './common/database/seeders/label.seeder';
 import { Project } from './projects/entities/project.entity';
 import { ProjectSeeder } from './common/database/seeders/project.seeder';
+import { Section } from './section/entities/section.entity';
 
 seeder({
   imports: [
@@ -16,6 +17,6 @@ seeder({
       useFactory: () =>
         isTestEnvironment ? testDataSourceOptions : dataSourceOptions,
     }),
-    TypeOrmModule.forFeature([Todo, Label, Project]),
+    TypeOrmModule.forFeature([Todo, Label, Project, Section]),
   ],
 }).run([TodoSeeder, LabelSeeder, ProjectSeeder]);

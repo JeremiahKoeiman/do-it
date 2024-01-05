@@ -171,11 +171,6 @@ describe('LabelsService', () => {
     });
 
     it('should save the updated label', async () => {
-      const label = new Label({
-        id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
-        name: 'title 5',
-      });
-
       const updatedLabel = new Label({
         id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
         name: 'updated title',
@@ -183,7 +178,7 @@ describe('LabelsService', () => {
 
       jest
         .spyOn(mockRepository, 'preload')
-        .mockReturnValueOnce(Promise.resolve(label));
+        .mockReturnValueOnce(Promise.resolve(updatedLabel));
 
       const updatedName = { name: 'updated title' };
       await service.update('3a93a7f6-799c-4c43-a836-89c5c7d33fef', updatedName);

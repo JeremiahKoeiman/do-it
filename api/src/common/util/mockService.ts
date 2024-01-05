@@ -1,4 +1,4 @@
-export function createMockService<T>() {
+export function createMockService<T>(extraMockFunctions?: {}) {
   return {
     findOne: jest.fn(),
     findAll: jest.fn(),
@@ -7,5 +7,6 @@ export function createMockService<T>() {
     archive: jest.fn(),
     restore: jest.fn(),
     remove: jest.fn(),
+    ...extraMockFunctions,
   } as unknown as T;
 }

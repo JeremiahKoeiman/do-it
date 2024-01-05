@@ -7,8 +7,8 @@ import { Label } from 'src/labels/entities/label.entity';
 @Injectable()
 export class LabelSeeder implements Seeder {
   constructor(
-      @InjectRepository(Label)
-      private readonly labelRepository: Repository<Label>,
+    @InjectRepository(Label)
+    private readonly labelRepository: Repository<Label>,
   ) {}
 
   public async seed(): Promise<Label[]> {

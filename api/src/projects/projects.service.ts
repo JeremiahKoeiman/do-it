@@ -9,15 +9,19 @@ import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UpdateProjectDto } from './dto/update-project.dto';
 import { isObjectEmpty } from '../common/util/functions';
+import { Section } from '../section/entities/section.entity';
+import { CreateSectionDto } from '../section/dto/create-section.dto';
 
 @Injectable()
 export class ProjectsService {
   constructor(
     @InjectRepository(Project)
     private readonly projectRepository: Repository<Project>,
+    @InjectRepository(Section)
+    private readonly sectionRepository: Repository<Section>,
   ) {}
 
-  public create(createProjectDto: CreateProjectDto): Promise<Project> {
+  public createProject(createProjectDto: CreateProjectDto): Promise<Project> {
     const newProject = this.projectRepository.create(createProjectDto);
     return this.projectRepository.save(newProject);
   }
@@ -26,8 +30,10 @@ export class ProjectsService {
     return this.projectRepository.find();
   }
 
-  public async findOne(id: string): Promise<Project> {
-    const project = await this.projectRepository.findOne({ where: { id } });
+  public async findOne(projectId: string): Promise<Project> {
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId },
+    });
 
     if (!project) {
       throw new NotFoundException();
@@ -37,7 +43,7 @@ export class ProjectsService {
   }
 
   public async update(
-    id: string,
+    projectId: string,
     updateProjectDto: UpdateProjectDto,
   ): Promise<Project> {
     if (isObjectEmpty(updateProjectDto)) {
@@ -45,7 +51,7 @@ export class ProjectsService {
     }
 
     const project = await this.projectRepository.preload({
-      id,
+      id: projectId,
       ...updateProjectDto,
     });
 
@@ -56,8 +62,10 @@ export class ProjectsService {
     return this.projectRepository.save(project);
   }
 
-  public async archive(id: string): Promise<Project> {
-    const softDeletedItem = await this.projectRepository.softDelete(id);
+  public async archive(projectId: string): Promise<Project> {
+    const softDeletedItem = await this.projectRepository.softDelete({
+      id: projectId,
+    });
 
     if (!softDeletedItem.affected) {
       throw new NotFoundException();
@@ -65,22 +73,61 @@ export class ProjectsService {
 
     return this.projectRepository
       .createQueryBuilder()
-      .where({ id })
+      .where({ id: projectId })
       .withDeleted()
       .getOne();
   }
 
-  public async restore(id: string): Promise<Project> {
-    const softDeletedItem = await this.projectRepository.restore(id);
+  public async restore(projectId: string): Promise<Project> {
+    const softDeletedItem = await this.projectRepository.restore({
+      id: projectId,
+    });
 
     if (!softDeletedItem.affected) {
       throw new NotFoundException();
     }
 
-    return this.findOne(id);
+    return this.findOne(projectId);
   }
 
-  public async remove(id: string): Promise<Project> {
-    return this.projectRepository.remove(await this.findOne(id));
+  public async deleteProject(projectId: string): Promise<Project> {
+    return this.projectRepository.remove(await this.findOne(projectId));
+  }
+
+  public async getSectionsFromProject(projectId: string): Promise<Project> {
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId },
+      relations: {
+        sections: true,
+      },
+    });
+
+    if (!project) {
+      throw new NotFoundException();
+    }
+
+    return project;
+  }
+
+  public async createSectionForProject(
+    projectId: string,
+    createSectionDto: CreateSectionDto,
+  ): Promise<Section> {
+    if (isObjectEmpty(createSectionDto)) {
+      throw new BadRequestException();
+    }
+
+    const project = await this.projectRepository.findOne({
+      where: { id: projectId },
+    });
+
+    if (!project) {
+      throw new NotFoundException();
+    }
+
+    return this.sectionRepository.save({
+      ...createSectionDto,
+      project: project,
+    });
   }
 }

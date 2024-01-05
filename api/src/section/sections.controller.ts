@@ -1,0 +1,24 @@
+import { Controller, Body, Patch, Param, Delete } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
+import { Section } from '../section/entities/section.entity';
+import { SectionsService } from './sections.service';
+import { UpdateSectionDto } from './dto/update-section.dto';
+
+@ApiTags('Sections')
+@Controller('sections')
+export class SectionsController {
+  constructor(private readonly sectionsService: SectionsService) {}
+
+  @Patch(':id')
+  public update(
+    @Param('id') id: string,
+    @Body() updateSectionDto: UpdateSectionDto,
+  ): Promise<Section> {
+    return this.sectionsService.update(id, updateSectionDto);
+  }
+
+  @Delete(':id')
+  public remove(@Param('id') id: string): Promise<Section> {
+    return this.sectionsService.remove(id);
+  }
+}
