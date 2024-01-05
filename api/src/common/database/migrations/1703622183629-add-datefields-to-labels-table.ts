@@ -6,17 +6,17 @@ export class AddDatefieldsToLabelsTable1703622183629
   public async up(queryRunner: QueryRunner): Promise<void> {
     queryRunner.addColumns('label', [
       new TableColumn({
-        name: 'created_at',
+        name: 'createdAt',
         isNullable: false,
         type: 'datetime',
       }),
       new TableColumn({
-        name: 'updated_at',
+        name: 'updatedAt',
         isNullable: true,
         type: 'datetime',
       }),
       new TableColumn({
-        name: 'deleted_at',
+        name: 'deletedAt',
         isNullable: true,
         type: 'datetime',
       }),

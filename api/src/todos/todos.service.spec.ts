@@ -189,14 +189,6 @@ describe('TodosService', () => {
     });
 
     it('should save the updated todo', async () => {
-      const todo = new Todo({
-        id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
-        title: 'title 5',
-        description: 'Description',
-        priority: 2,
-        completed: 0,
-      });
-
       const updatedTodo = new Todo({
         id: '3a93a7f6-799c-4c43-a836-89c5c7d33fef',
         title: 'updated title',
@@ -207,7 +199,7 @@ describe('TodosService', () => {
 
       jest
         .spyOn(mockRepository, 'preload')
-        .mockReturnValueOnce(Promise.resolve(todo));
+        .mockReturnValueOnce(Promise.resolve(updatedTodo));
 
       const updatedTitle = { title: 'updated title' };
       await service.update(
@@ -250,7 +242,7 @@ describe('TodosService', () => {
         description: 'Description',
         priority: 2,
         completed: 0,
-        deleted_at: new Date('12-5-2023').toDateString(),
+        deletedAt: new Date('12-5-2023').toDateString(),
       });
 
       const mockQueryBuilder = {

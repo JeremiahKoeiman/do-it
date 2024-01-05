@@ -12,6 +12,8 @@ import { CreateProjectDto } from './dto/create-project.dto';
 import { UpdateProjectDto } from './dto/update-project.dto';
 import { ApiTags } from '@nestjs/swagger';
 import { Project } from './entities/project.entity';
+import { CreateSectionDto } from '../section/dto/create-section.dto';
+import { Section } from '../section/entities/section.entity';
 
 @ApiTags('Projects')
 @Controller('projects')
@@ -19,8 +21,10 @@ export class ProjectsController {
   constructor(private readonly projectsService: ProjectsService) {}
 
   @Post()
-  public create(@Body() createProjectDto: CreateProjectDto): Promise<Project> {
-    return this.projectsService.create(createProjectDto);
+  public createProject(
+    @Body() createProjectDto: CreateProjectDto,
+  ): Promise<Project> {
+    return this.projectsService.createProject(createProjectDto);
   }
 
   @Get()
@@ -28,31 +32,51 @@ export class ProjectsController {
     return this.projectsService.findAll();
   }
 
-  @Get(':id')
-  public findOne(@Param('id') id: string): Promise<Project> {
-    return this.projectsService.findOne(id);
+  @Get(':projectId')
+  public findOne(@Param('projectId') projectId: string): Promise<Project> {
+    return this.projectsService.findOne(projectId);
   }
 
-  @Patch(':id')
+  @Patch(':projectId')
   public update(
-    @Param('id') id: string,
+    @Param('projectId') projectId: string,
     @Body() updateProjectDto: UpdateProjectDto,
   ): Promise<Project> {
-    return this.projectsService.update(id, updateProjectDto);
+    return this.projectsService.update(projectId, updateProjectDto);
   }
 
-  @Patch(':id/archive')
-  public archive(@Param('id') id: string): Promise<Project> {
-    return this.projectsService.archive(id);
+  @Patch(':projectId/archive')
+  public archive(@Param('projectId') projectId: string): Promise<Project> {
+    return this.projectsService.archive(projectId);
   }
 
-  @Patch(':id/restore')
-  public restore(@Param('id') id: string): Promise<Project> {
-    return this.projectsService.restore(id);
+  @Patch(':projectId/restore')
+  public restore(@Param('projectId') projectId: string): Promise<Project> {
+    return this.projectsService.restore(projectId);
   }
 
-  @Delete(':id')
-  public remove(@Param('id') id: string): Promise<Project> {
-    return this.projectsService.remove(id);
+  @Delete(':projectId')
+  public deleteProject(
+    @Param('projectId') projectId: string,
+  ): Promise<Project> {
+    return this.projectsService.deleteProject(projectId);
+  }
+
+  @Post(':projectId/sections')
+  public createSectionForProject(
+    @Param('projectId') projectId: string,
+    @Body() createSectionDto: CreateSectionDto,
+  ): Promise<Section> {
+    return this.projectsService.createSectionForProject(
+      projectId,
+      createSectionDto,
+    );
+  }
+
+  @Get(':projectId/sections')
+  public getSectionsFromProject(
+    @Param('projectId') projectId: string,
+  ): Promise<Project> {
+    return this.projectsService.getSectionsFromProject(projectId);
   }
 }

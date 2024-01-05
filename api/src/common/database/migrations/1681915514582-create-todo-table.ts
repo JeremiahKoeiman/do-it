@@ -59,17 +59,17 @@ export class CreateTodoTable1681915514582 implements MigrationInterface {
             type: 'datetime',
           },
           {
-            name: 'created_at',
+            name: 'createdAt',
             isNullable: false,
             type: 'datetime',
           },
           {
-            name: 'updated_at',
+            name: 'updatedAt',
             isNullable: true,
             type: 'datetime',
           },
           {
-            name: 'deleted_at',
+            name: 'deletedAt',
             isNullable: true,
             type: 'datetime',
           },

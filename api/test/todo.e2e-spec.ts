@@ -82,7 +82,11 @@ describe('TodoController (e2e)', () => {
   });
 
   afterEach(async () => {
-    await repository.clear();
+    await repository.createQueryBuilder().delete().from(Todo).execute();
+  });
+
+  afterAll(async () => {
+    await app.close();
   });
 
   describe('/todos (GET)', () => {
@@ -295,14 +299,14 @@ describe('TodoController (e2e)', () => {
       await request(server)
         .patch(`/todos/${uuid}/archive`)
         .expect((response: request.Response) => {
-          const { id, deleted_at } = response.body;
+          const { id, deletedAt } = response.body;
           const regex = new RegExp(/^[0-9]{4}-[0-9]{2}-[0-9]{2}/);
 
           expect(response.statusCode).toBe(HttpStatus.OK);
           expect(id).toBe(uuid);
-          expect(deleted_at).not.toBe(null);
-          expect(typeof deleted_at).toBe('string');
-          expect(regex.test(deleted_at)).toBe(true);
+          expect(deletedAt).not.toBe(null);
+          expect(typeof deletedAt).toBe('string');
+          expect(regex.test(deletedAt)).toBe(true);
         });
     });
 
@@ -326,11 +330,11 @@ describe('TodoController (e2e)', () => {
       await request(server)
         .patch(`/todos/${uuid}/restore`)
         .expect((response: request.Response) => {
-          const { id, deleted_at } = response.body;
+          const { id, deletedAt } = response.body;
 
           expect(response.statusCode).toBe(HttpStatus.OK);
           expect(id).toBe(uuid);
-          expect(deleted_at).toBe(null);
+          expect(deletedAt).toBe(null);
         });
     });
 
@@ -367,9 +371,5 @@ describe('TodoController (e2e)', () => {
           );
         });
     });
-  });
-
-  afterAll(async () => {
-    await app.close();
   });
 });
