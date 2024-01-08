@@ -28,10 +28,10 @@
     }
   },
   "devDependencies": {
-    "@commitlint/cli": "^18.4.3",
-    "@commitlint/config-conventional": "^18.4.3",
-    "@commitlint/prompt": "^18.4.3",
-    "@commitlint/prompt-cli": "^18.4.3",
+    "@commitlint/cli": "^18.4.4",
+    "@commitlint/config-conventional": "^18.4.4",
+    "@commitlint/prompt": "^18.4.4",
+    "@commitlint/prompt-cli": "^18.4.4",
     "commitizen": "^4.3.0",
     "cz-git": "^1.8.0",
     "husky": "^8.0.3",
