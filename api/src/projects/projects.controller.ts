@@ -15,9 +15,10 @@ import { ApiTags } from '@nestjs/swagger';
 import { Project } from './entities/project.entity';
 import { CreateSectionDto } from '../section/dto/create-section.dto';
 import { Section } from '../section/entities/section.entity';
+import { EApiRoutes } from '../common/util/constants';
 
 @ApiTags('Projects')
-@Controller('projects')
+@Controller(EApiRoutes.Projects)
 export class ProjectsController {
   constructor(private readonly projectsService: ProjectsService) {}
 
