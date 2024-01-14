@@ -2,6 +2,7 @@ import { Todo } from './entities/todo.entity';
 import { TodosController } from './todos.controller';
 import { TodosService } from './todos.service';
 import { createMockService } from '../common/util/mockService';
+import { UpdateTodoDto } from './dto/update-todo.dto';
 
 describe('TodosController', () => {
   let controller: TodosController;
@@ -12,11 +13,12 @@ describe('TodosController', () => {
   });
 
   it('should call update method of service with uuid and body', async () => {
-    const todo: Todo = new Todo({
+    const todo: UpdateTodoDto = {
       title: 'title 12',
       priority: 2,
       completed: 0,
-    });
+    };
+
     await controller.update('0939a10f-6330-49e6-a4a1-76f7e8128b2b', todo);
     expect(service.update).toHaveBeenCalledWith(
       '0939a10f-6330-49e6-a4a1-76f7e8128b2b',

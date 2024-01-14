@@ -159,7 +159,7 @@ describe('TodosService', () => {
         description: 'Description',
         priority: 2,
         completed: 0,
-        deletedAt: new Date('12-5-2023').toDateString(),
+        deletedAt: new Date('12-5-2023'),
       });
 
       const mockQueryBuilder = {

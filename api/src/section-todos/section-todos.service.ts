@@ -52,6 +52,8 @@ export class SectionTodosService {
       section,
     });
 
-    return this.todoRepository.save(newTodo);
+    const { id } = await this.todoRepository.save(newTodo);
+
+    return this.todoRepository.findOne({ where: { id } });
   }
 }

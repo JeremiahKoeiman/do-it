@@ -1,14 +1,10 @@
 const { execSync } = require('child_process');
 
-const issue = execSync('git rev-parse --abbrev-ref HEAD')
-  .toString()
-  .trim()
-  .split('-')[0]
-  .split('/')[1]
+const issue = execSync('git rev-parse --abbrev-ref HEAD').toString().trim().split('-')[0].split('/')[1];
 
 const ticketNumber = `#${issue}`;
 
-const messagesToIgnore = ['wip', 'WIP', 'deps', 'deps-dev'];
+const messagesToIgnore = ['wip', 'WIP', 'deps', 'deps-dev', '!'];
 
 /** @type {import('cz-git').UserConfig} */
 const Configuration = {
@@ -29,10 +25,10 @@ const Configuration = {
     'subject-empty': [2, 'never'],
     'subject-min-length': [2, 'always', 5]
   },
-  ignores: [(commit) => messagesToIgnore.some((message) => commit.includes(message))],
+  ignores: [commit => messagesToIgnore.some(message => commit.includes(message))],
   prompt: {
     messages: {
-      type: 'Select the type of change you\'re committing:',
+      type: "Select the type of change you're committing:",
       subject: 'Write a CRUCIAL tense description of the change:\n',
       breaking: 'List any BREAKING CHANGES (optional). Use "|" to break new line:\n',
       confirmCommit: 'Are you sure you want to proceed with the commit above?'
@@ -46,7 +42,7 @@ const Configuration = {
       { value: 'refactor', name: 'refactor:       A code change that neither fixes a bug nor adds a feature' },
       { value: 'test', name: 'test:           Adding missing tests or correcting existing test' },
       { value: 'ci', name: 'ci:             Changes to your CI configuration files and scripts' },
-      { value: 'chore', name: 'chore:          Other changes that don\'t modify src or test files' },
+      { value: 'chore', name: "chore:          Other changes that don't modify src or test files" },
       { value: 'revert', name: 'revert:         Reverts a previous commit' }
     ],
     scopes: [
@@ -55,7 +51,7 @@ const Configuration = {
       { value: 'dashboard', name: 'dashboard:   Dashboard commits' },
       { value: 'docs', name: 'docs:        Documentation updates' },
       { value: 'deps', name: 'deps:        Everything dependencies' },
-      { value: 'config', name: 'config:      Config updates' },
+      { value: 'config', name: 'config:      Config updates' }
     ],
     themeColorCode: '',
     upperCaseSubject: false,
@@ -73,6 +69,6 @@ const Configuration = {
     scopes: [ticketNumber],
     defaultScope: ticketNumber
   }
-}
+};
 
-module.exports = Configuration
+module.exports = Configuration;

@@ -1,4 +1,3 @@
-import { dateToSQLDateTime } from '../../common/util/functions';
 import { Completed, Priority } from '../../common/util/types';
 import {
   BeforeInsert,
@@ -48,21 +47,21 @@ export class Todo extends BaseEntity {
   @Column('longtext', { nullable: true })
   public comment?: string;
 
-  @Factory((faker) => dateToSQLDateTime(faker.date.future()))
+  @Factory((faker) => faker.date.future())
   @Column({
     type: 'datetime',
     name: 'deadline',
     nullable: true,
   })
-  public deadline?: string;
+  public deadline?: Date;
 
-  @Factory((faker) => dateToSQLDateTime(faker.date.soon()))
+  @Factory((faker) => faker.date.soon())
   @Column({
     type: 'datetime',
     name: 'reminder',
     nullable: true,
   })
-  public reminder?: string;
+  public reminder?: Date;
 
   @ManyToOne(() => Section, (section) => section.todos, {
     cascade: true,
@@ -70,41 +69,41 @@ export class Todo extends BaseEntity {
   })
   public section: Section;
 
-  @Factory((faker) => dateToSQLDateTime(faker.date.recent()))
+  @Factory((faker) => faker.date.recent())
   @CreateDateColumn({
     type: 'datetime',
     name: 'createdAt',
     nullable: false,
   })
-  public createdAt: string;
+  public createdAt: Date;
 
   @UpdateDateColumn({
     type: 'datetime',
     name: 'updatedAt',
     nullable: true,
   })
-  public updatedAt?: string;
+  public updatedAt?: Date;
 
   @DeleteDateColumn({
     type: 'datetime',
     name: 'deletedAt',
     nullable: true,
   })
-  public deletedAt?: string;
+  public deletedAt?: Date;
 
   @BeforeInsert()
   public insertCreatedAt(): void {
-    this.createdAt = dateToSQLDateTime();
+    this.createdAt = new Date();
   }
 
   @BeforeUpdate()
   public updateUpdatedAt(): void {
-    this.updatedAt = dateToSQLDateTime();
+    this.updatedAt = new Date();
   }
 
   @BeforeSoftRemove()
   public updateDeletedAt(): void {
-    this.deletedAt = dateToSQLDateTime();
+    this.deletedAt = new Date();
   }
 
   @BeforeRecover()
