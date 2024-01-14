@@ -13,9 +13,10 @@ import { CreateLabelDto } from './dto/create-label.dto';
 import { UpdateLabelDto } from './dto/update-label.dto';
 import { ApiTags } from '@nestjs/swagger';
 import { Label } from './entities/label.entity';
+import { EApiRoutes } from '../common/util/constants';
 
 @ApiTags('Labels')
-@Controller('labels')
+@Controller(EApiRoutes.Labels)
 export class LabelsController {
   constructor(private readonly labelsService: LabelsService) {}
 

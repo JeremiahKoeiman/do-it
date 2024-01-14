@@ -10,9 +10,10 @@ import { ApiTags } from '@nestjs/swagger';
 import { TodosService } from './todos.service';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { Todo } from './entities/todo.entity';
+import { EApiRoutes } from '../common/util/constants';
 
 @ApiTags('Todos')
-@Controller('todos')
+@Controller(EApiRoutes.Todos)
 export class TodosController {
   constructor(private readonly todosService: TodosService) {}
 
