@@ -229,7 +229,7 @@ describe('SectionTodosService', () => {
       });
 
       jest
-        .spyOn(mockTodoRepository, 'save')
+        .spyOn(mockTodoRepository, 'findOne')
         .mockReturnValueOnce(Promise.resolve(todo));
 
       expect(await service.createTodo(section.id, todoDto)).toBe(todo);

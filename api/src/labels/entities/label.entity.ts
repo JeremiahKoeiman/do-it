@@ -11,7 +11,6 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { BaseEntity } from '../../base';
-import { dateToSQLDateTime } from '../../common/util/functions';
 
 @Entity()
 export class Label extends BaseEntity {
@@ -19,41 +18,41 @@ export class Label extends BaseEntity {
   @Column('varchar', { length: 100 })
   public name: string;
 
-  @Factory((faker) => dateToSQLDateTime(faker.date.recent()))
+  @Factory((faker) => faker.date.recent())
   @CreateDateColumn({
     type: 'datetime',
     name: 'createdAt',
     nullable: false,
   })
-  public createdAt: string;
+  public createdAt: Date;
 
   @UpdateDateColumn({
     type: 'datetime',
     name: 'updatedAt',
     nullable: true,
   })
-  public updatedAt?: string;
+  public updatedAt?: Date;
 
   @DeleteDateColumn({
     type: 'datetime',
     name: 'deletedAt',
     nullable: true,
   })
-  public deletedAt?: string;
+  public deletedAt?: Date;
 
   @BeforeInsert()
   public insertCreatedAt(): void {
-    this.createdAt = dateToSQLDateTime();
+    this.createdAt = new Date();
   }
 
   @BeforeUpdate()
   public updateUpdatedAt(): void {
-    this.updatedAt = dateToSQLDateTime();
+    this.updatedAt = new Date();
   }
 
   @BeforeSoftRemove()
   public updateDeletedAt(): void {
-    this.deletedAt = dateToSQLDateTime();
+    this.deletedAt = new Date();
   }
 
   @BeforeRecover()
