@@ -11,29 +11,6 @@ describe('TodosController', () => {
     controller = new TodosController(service);
   });
 
-  it('should call findAll method of service', async () => {
-    await controller.findAll();
-    expect(service.findAll).toHaveBeenCalled();
-  });
-
-  it('should call findOne method of service with uuid', async () => {
-    await controller.findOne('c7389fc1-0cb7-4ed9-b5e5-d40533d330ca');
-    expect(service.findOne).toHaveBeenCalledWith(
-      'c7389fc1-0cb7-4ed9-b5e5-d40533d330ca',
-    );
-  });
-
-  it('should call create method of service with body', async () => {
-    const todo: Todo = new Todo({
-      id: 'c7389fc1-0cb7-4ed9-b5e5-d40533d330ca',
-      title: 'title 1',
-      priority: 2,
-      completed: 0,
-    });
-    await controller.create(todo);
-    expect(service.create).toHaveBeenCalledWith(todo);
-  });
-
   it('should call update method of service with uuid and body', async () => {
     const todo: Todo = new Todo({
       title: 'title 12',

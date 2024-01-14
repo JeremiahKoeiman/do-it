@@ -1,4 +1,11 @@
-import { Controller, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseUUIDPipe,
+} from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { Section } from '../section/entities/section.entity';
 import { SectionsService } from './sections.service';
@@ -11,14 +18,16 @@ export class SectionsController {
 
   @Patch(':id')
   public update(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Body() updateSectionDto: UpdateSectionDto,
   ): Promise<Section> {
     return this.sectionsService.update(id, updateSectionDto);
   }
 
   @Delete(':id')
-  public remove(@Param('id') id: string): Promise<Section> {
+  public remove(
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ): Promise<Section> {
     return this.sectionsService.remove(id);
   }
 }

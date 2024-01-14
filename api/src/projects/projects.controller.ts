@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { ProjectsService } from './projects.service';
 import { CreateProjectDto } from './dto/create-project.dto';
@@ -33,38 +34,44 @@ export class ProjectsController {
   }
 
   @Get(':projectId')
-  public findOne(@Param('projectId') projectId: string): Promise<Project> {
+  public findOne(
+    @Param('projectId', new ParseUUIDPipe()) projectId: string,
+  ): Promise<Project> {
     return this.projectsService.findOne(projectId);
   }
 
   @Patch(':projectId')
   public update(
-    @Param('projectId') projectId: string,
+    @Param('projectId', new ParseUUIDPipe()) projectId: string,
     @Body() updateProjectDto: UpdateProjectDto,
   ): Promise<Project> {
     return this.projectsService.update(projectId, updateProjectDto);
   }
 
   @Patch(':projectId/archive')
-  public archive(@Param('projectId') projectId: string): Promise<Project> {
+  public archive(
+    @Param('projectId', new ParseUUIDPipe()) projectId: string,
+  ): Promise<Project> {
     return this.projectsService.archive(projectId);
   }
 
   @Patch(':projectId/restore')
-  public restore(@Param('projectId') projectId: string): Promise<Project> {
+  public restore(
+    @Param('projectId', new ParseUUIDPipe()) projectId: string,
+  ): Promise<Project> {
     return this.projectsService.restore(projectId);
   }
 
   @Delete(':projectId')
   public deleteProject(
-    @Param('projectId') projectId: string,
+    @Param('projectId', new ParseUUIDPipe()) projectId: string,
   ): Promise<Project> {
     return this.projectsService.deleteProject(projectId);
   }
 
   @Post(':projectId/sections')
   public createSectionForProject(
-    @Param('projectId') projectId: string,
+    @Param('projectId', new ParseUUIDPipe()) projectId: string,
     @Body() createSectionDto: CreateSectionDto,
   ): Promise<Section> {
     return this.projectsService.createSectionForProject(
@@ -75,7 +82,7 @@ export class ProjectsController {
 
   @Get(':projectId/sections')
   public getSectionsFromProject(
-    @Param('projectId') projectId: string,
+    @Param('projectId', new ParseUUIDPipe()) projectId: string,
   ): Promise<Project> {
     return this.projectsService.getSectionsFromProject(projectId);
   }

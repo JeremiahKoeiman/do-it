@@ -16,6 +16,7 @@ import { UpdateProjectDto } from '../src/projects/dto/update-project.dto';
 import { Project } from '../src/projects/entities/project.entity';
 import { Section } from '../src/section/entities/section.entity';
 import { CreateSectionDto } from '../src/section/dto/create-section.dto';
+import { NIL as NIL_UUID } from 'uuid';
 
 describe('ProjectController (e2e)', () => {
   let app: INestApplication;
@@ -149,7 +150,7 @@ describe('ProjectController (e2e)', () => {
 
     it('should throw NotFoundException when project does not exists', async () => {
       await request(server)
-        .get('/projects/100')
+        .get(`/projects/${NIL_UUID}`)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(
@@ -275,7 +276,7 @@ describe('ProjectController (e2e)', () => {
       };
 
       await request(server)
-        .patch('/projects/30')
+        .patch(`/projects/${NIL_UUID}`)
         .send(requestBody)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
@@ -311,7 +312,7 @@ describe('ProjectController (e2e)', () => {
 
     it('should throw NotFoundException when a project is not found', async () => {
       await request(server)
-        .delete('/projects/100')
+        .delete(`/projects/${NIL_UUID}`)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(

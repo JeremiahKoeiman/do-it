@@ -13,6 +13,7 @@ import * as request from 'supertest';
 import { Section } from '../src/section/entities/section.entity';
 import { SectionsModule } from '../src/section/sections.module';
 import { UpdateSectionDto } from '../src/section/dto/update-section.dto';
+import { NIL as NIL_UUID } from 'uuid';
 
 describe('SectionController (e2e)', () => {
   let app: INestApplication;
@@ -121,7 +122,7 @@ describe('SectionController (e2e)', () => {
       };
 
       await request(server)
-        .patch('/sections/30')
+        .patch(`/sections/${NIL_UUID}`)
         .send(requestBody)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
@@ -157,7 +158,7 @@ describe('SectionController (e2e)', () => {
 
     it('should throw NotFoundException when a section is not found', async () => {
       await request(server)
-        .delete('/sections/100')
+        .delete(`/sections/${NIL_UUID}`)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(

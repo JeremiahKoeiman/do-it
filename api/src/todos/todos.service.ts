@@ -6,7 +6,6 @@ import {
 import { InjectRepository } from '@nestjs/typeorm';
 import { Todo } from './entities/todo.entity';
 import { Repository } from 'typeorm';
-import { CreateTodoDto } from './dto/create-todo.dto';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { isObjectEmpty } from '../common/util/functions';
 
@@ -16,25 +15,6 @@ export class TodosService {
     @InjectRepository(Todo)
     private readonly todoRepository: Repository<Todo>,
   ) {}
-
-  public findAll(): Promise<Todo[]> {
-    return this.todoRepository.find();
-  }
-
-  public async findOne(id: string): Promise<Todo> {
-    const todo = await this.todoRepository.findOne({ where: { id } });
-
-    if (!todo) {
-      throw new NotFoundException();
-    }
-
-    return todo;
-  }
-
-  public create(createTodoDto: CreateTodoDto): Promise<Todo> {
-    const newTodo = this.todoRepository.create(createTodoDto);
-    return this.todoRepository.save(newTodo);
-  }
 
   public async update(id: string, updateTodoDto: UpdateTodoDto): Promise<Todo> {
     if (isObjectEmpty(updateTodoDto)) {
@@ -79,5 +59,15 @@ export class TodosService {
 
   public async remove(id: string): Promise<Todo> {
     return this.todoRepository.remove(await this.findOne(id));
+  }
+
+  private async findOne(id: string): Promise<Todo> {
+    const todo = await this.todoRepository.findOne({ where: { id } });
+
+    if (!todo) {
+      throw new NotFoundException();
+    }
+
+    return todo;
   }
 }
