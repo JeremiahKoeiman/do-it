@@ -1,5 +1,4 @@
 import { seeder } from 'nestjs-seeder';
-import { TodoSeeder } from './common/database/seeders/todo.seeder';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { dataSourceOptions } from '../config/ormconfig';
 import { testDataSourceOptions } from '../config/test.ormconfig';
@@ -19,4 +18,4 @@ seeder({
     }),
     TypeOrmModule.forFeature([Todo, Label, Project, Section]),
   ],
-}).run([TodoSeeder, LabelSeeder, ProjectSeeder]);
+}).run([LabelSeeder, ProjectSeeder]);

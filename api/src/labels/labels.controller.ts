@@ -6,6 +6,7 @@ import {
   Patch,
   Param,
   Delete,
+  ParseUUIDPipe,
 } from '@nestjs/common';
 import { LabelsService } from './labels.service';
 import { CreateLabelDto } from './dto/create-label.dto';
@@ -29,20 +30,20 @@ export class LabelsController {
   }
 
   @Get(':id')
-  public findOne(@Param('id') id: string): Promise<Label> {
+  public findOne(@Param('id', new ParseUUIDPipe()) id: string): Promise<Label> {
     return this.labelsService.findOne(id);
   }
 
   @Patch(':id')
   public update(
-    @Param('id') id: string,
+    @Param('id', new ParseUUIDPipe()) id: string,
     @Body() updateLabelDto: UpdateLabelDto,
   ): Promise<Label> {
     return this.labelsService.update(id, updateLabelDto);
   }
 
   @Delete(':id')
-  public remove(@Param('id') id: string): Promise<Label> {
+  public remove(@Param('id', new ParseUUIDPipe()) id: string): Promise<Label> {
     return this.labelsService.remove(id);
   }
 }

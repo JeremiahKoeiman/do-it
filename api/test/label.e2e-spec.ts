@@ -14,6 +14,7 @@ import { Label } from '../src/labels/entities/label.entity';
 import { LabelsModule } from '../src/labels/labels.module';
 import { CreateLabelDto } from '../src/labels/dto/create-label.dto';
 import { UpdateLabelDto } from '../src/labels/dto/update-label.dto';
+import { NIL as NIL_UUID } from 'uuid';
 
 describe('LabelController (e2e)', () => {
   let app: INestApplication;
@@ -119,7 +120,7 @@ describe('LabelController (e2e)', () => {
 
     it('should throw NotFoundException when label does not exists', async () => {
       await request(server)
-        .get('/labels/100')
+        .get(`/labels/${NIL_UUID}`)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(
@@ -245,7 +246,7 @@ describe('LabelController (e2e)', () => {
       };
 
       await request(server)
-        .patch('/labels/30')
+        .patch(`/labels/${NIL_UUID}`)
         .send(requestBody)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
@@ -281,7 +282,7 @@ describe('LabelController (e2e)', () => {
 
     it('should throw NotFoundException when a label is not found', async () => {
       await request(server)
-        .delete('/labels/100')
+        .delete(`/labels/${NIL_UUID}`)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(

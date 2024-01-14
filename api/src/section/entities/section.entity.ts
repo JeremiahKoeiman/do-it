@@ -1,7 +1,8 @@
-import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
+import { Column, Entity, ManyToOne, OneToMany } from 'typeorm';
 import { BaseEntity } from '../../base';
 import { Factory } from 'nestjs-seeder';
 import { Project } from '../../projects/entities/project.entity';
+import { Todo } from '../../todos/entities/todo.entity';
 
 @Entity()
 export class Section extends BaseEntity {
@@ -14,6 +15,9 @@ export class Section extends BaseEntity {
     onDelete: 'CASCADE',
   })
   public project?: Project;
+
+  @OneToMany(() => Todo, (todo) => todo.section)
+  public todos?: Todo[];
 
   constructor(partial: Partial<Section>) {
     super();

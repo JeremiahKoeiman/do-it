@@ -9,10 +9,12 @@ import {
   CreateDateColumn,
   DeleteDateColumn,
   Entity,
+  ManyToOne,
   UpdateDateColumn,
 } from 'typeorm';
 import { Factory } from 'nestjs-seeder';
 import { BaseEntity } from '../../base';
+import { Section } from '../../section/entities/section.entity';
 
 @Entity()
 export class Todo extends BaseEntity {
@@ -61,6 +63,12 @@ export class Todo extends BaseEntity {
     nullable: true,
   })
   public reminder?: string;
+
+  @ManyToOne(() => Section, (section) => section.todos, {
+    cascade: true,
+    onDelete: 'CASCADE',
+  })
+  public section: Section;
 
   @Factory((faker) => dateToSQLDateTime(faker.date.recent()))
   @CreateDateColumn({
