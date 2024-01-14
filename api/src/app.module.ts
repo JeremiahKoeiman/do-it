@@ -9,6 +9,7 @@ import { isTestEnvironment } from './common/util/functions';
 import { LabelsModule } from './labels/labels.module';
 import { ProjectsModule } from './projects/projects.module';
 import { SectionTodosModule } from './section-todos/section-todos.module';
+import { ProjectSectionsModule } from './project-sections/project-sections.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { SectionTodosModule } from './section-todos/section-todos.module';
     LabelsModule,
     ProjectsModule,
     SectionTodosModule,
+    ProjectSectionsModule,
   ],
 })
 export class AppModule {}
