@@ -8,6 +8,7 @@ import { Todo } from './entities/todo.entity';
 import { Repository } from 'typeorm';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { isObjectEmpty } from '../common/util/functions';
+import { CreateTodoDto } from './dto/create-todo.dto';
 
 @Injectable()
 export class TodosService {
@@ -61,8 +62,35 @@ export class TodosService {
     return this.todoRepository.remove(await this.findOne(id));
   }
 
+  public async getTodoWithItsDescendants(id: string): Promise<Todo> {
+    const parentTodo = await this.findOne(id);
+
+    return await this.todoRepository.manager
+      .getTreeRepository(Todo)
+      .findDescendantsTree(parentTodo, {
+        depth: 1,
+      });
+  }
+
+  public async createChildTodo(
+    parentId: string,
+    createTodoDto: CreateTodoDto,
+  ): Promise<Todo> {
+    const parentTodo = await this.findOne(parentId);
+    const newChildTodo = this.todoRepository.create(createTodoDto);
+
+    newChildTodo.parent = parentTodo;
+
+    const { id } = await this.todoRepository.save(newChildTodo);
+
+    return await this.findOne(id);
+  }
+
   private async findOne(id: string): Promise<Todo> {
-    const todo = await this.todoRepository.findOne({ where: { id } });
+    const todo = await this.todoRepository.findOne({
+      where: { id },
+      relations: [],
+    });
 
     if (!todo) {
       throw new NotFoundException();
