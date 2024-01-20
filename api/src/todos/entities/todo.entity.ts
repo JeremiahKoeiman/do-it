@@ -9,6 +9,9 @@ import {
   DeleteDateColumn,
   Entity,
   ManyToOne,
+  Tree,
+  TreeChildren,
+  TreeParent,
   UpdateDateColumn,
 } from 'typeorm';
 import { Factory } from 'nestjs-seeder';
@@ -16,6 +19,11 @@ import { BaseEntity } from '../../base';
 import { Section } from '../../section/entities/section.entity';
 
 @Entity()
+@Tree('closure-table', {
+  closureTableName: 'todo',
+  ancestorColumnName: () => 'parentId',
+  descendantColumnName: () => 'childId',
+})
 export class Todo extends BaseEntity {
   @Factory((faker) => faker.lorem.sentence())
   @Column('varchar', { length: 255 })
@@ -66,8 +74,17 @@ export class Todo extends BaseEntity {
   @ManyToOne(() => Section, (section) => section.todos, {
     cascade: true,
     onDelete: 'CASCADE',
+    nullable: true,
   })
-  public section: Section;
+  public section?: Section;
+
+  @TreeChildren()
+  public children: Todo[];
+
+  @TreeParent({
+    onDelete: 'CASCADE',
+  })
+  public parent: Todo;
 
   @Factory((faker) => faker.date.recent())
   @CreateDateColumn({

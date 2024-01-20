@@ -14,7 +14,7 @@ export class AddSectionRelationToTodosTable1704743106853
       new TableColumn({
         name: 'sectionId',
         type: 'varchar',
-        isNullable: false,
+        isNullable: true,
         length: '36',
       }),
     );

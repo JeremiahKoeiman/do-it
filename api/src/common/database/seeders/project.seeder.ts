@@ -44,6 +44,7 @@ export class ProjectSeeder implements Seeder {
       const generatedTodos = DataFactory.createForClass(Todo).generate(
         Math.floor(Math.random() * 20),
       );
+
       const todosAssociatedWithSection = generatedTodos.map((todo) => ({
         ...todo,
         section,

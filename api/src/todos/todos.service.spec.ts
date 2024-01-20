@@ -8,6 +8,7 @@ import {
   NotFoundException,
 } from '@nestjs/common/exceptions';
 import { Repository } from 'typeorm';
+import { CreateTodoDto } from './dto/create-todo.dto';
 
 describe('TodosService', () => {
   let service: TodosService;
@@ -175,7 +176,9 @@ describe('TodosService', () => {
       await service.archive(id);
 
       expect(mockRepository.createQueryBuilder).toHaveBeenCalled();
-      expect(mockRepository.createQueryBuilder).toReturnWith(mockQueryBuilder);
+      expect(mockRepository.createQueryBuilder).toHaveReturnedWith(
+        mockQueryBuilder,
+      );
       expect(mockRepository.createQueryBuilder().where).toHaveBeenCalledWith({
         id,
       });
@@ -203,7 +206,7 @@ describe('TodosService', () => {
         await service.restore('215eb3a5-227a-40f8-ad38-780485ff8747');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrowError(
+        expect(error).toThrow(
           expect.objectContaining({
             response: { statusCode: 404, message: 'Not Found' },
             status: 404,
@@ -229,6 +232,144 @@ describe('TodosService', () => {
       await service.remove(uuid);
       expect(service['findOne']).toHaveBeenCalledWith(uuid);
       expect(mockRepository.remove).toHaveBeenCalledWith(mockFn(uuid));
+    });
+  });
+
+  describe('getTodoWithItsDescendants', () => {
+    it('should call findOne method to get parent todo', async () => {
+      service['findOne'] = jest.fn();
+      mockRepository.manager.getTreeRepository = jest.fn().mockReturnValue({
+        findDescendantsTree: jest.fn(),
+      });
+      service.getTodoWithItsDescendants(todos[0].id);
+
+      expect(service['findOne']).toHaveBeenCalledWith(todos[0].id);
+    });
+
+    it('should call findDescendantsTree on tree repository', async () => {
+      const parentTodo = todos[0];
+
+      service['findOne'] = jest.fn().mockReturnValue(parentTodo);
+
+      await service.getTodoWithItsDescendants(parentTodo.id);
+
+      expect(service['findOne']).toHaveBeenCalledWith(parentTodo.id);
+      expect(service['findOne']).toHaveReturnedWith(parentTodo);
+      expect(mockRepository.manager.getTreeRepository).toHaveBeenCalledWith(
+        Todo,
+      );
+
+      const mockGetDescendants = {
+        findDescendantsTree: jest.fn(),
+      };
+
+      mockRepository.manager.getTreeRepository = jest
+        .fn()
+        .mockReturnValue(mockGetDescendants);
+
+      await service.getTodoWithItsDescendants(parentTodo.id);
+
+      expect(mockGetDescendants.findDescendantsTree).toHaveBeenCalledWith(
+        parentTodo,
+        { depth: 1 },
+      );
+    });
+  });
+
+  describe('createChildTodo', () => {
+    const parentTodo = todos[0];
+    const todoDto: CreateTodoDto = {
+      title: 'new todo',
+      priority: 1,
+      completed: 0,
+      description: 'description',
+    };
+    const newTodo = new Todo({
+      id: 'b2309a6a-1f9f-479f-83c2-ecfe13a93476',
+      title: 'new todo',
+      priority: 1,
+      completed: 0,
+      description: 'description',
+    });
+    const linkedTodo = {
+      ...newTodo,
+      parent: parentTodo,
+    };
+
+    it('should call findOne method on service', async () => {
+      service['findOne'] = jest.fn();
+      service.createChildTodo(parentTodo.id, todoDto);
+      expect(service['findOne']).toHaveBeenCalledWith(parentTodo.id);
+    });
+
+    it('should create new todo', async () => {
+      await service.createChildTodo(parentTodo.id, todoDto);
+      expect(mockRepository.create).toHaveBeenCalledWith(todoDto);
+    });
+
+    it('should save the child todo and call findOne on service', async () => {
+      service['findOne'] = jest
+        .fn()
+        .mockReturnValueOnce(Promise.resolve(parentTodo));
+
+      mockRepository.create = jest.fn().mockReturnValue(linkedTodo);
+
+      await service.createChildTodo(parentTodo.id, todoDto);
+      expect(mockRepository.save).toHaveBeenCalledWith(linkedTodo);
+    });
+
+    it('should call findOne method on service after saving todo', async () => {
+      service['findOne'] = jest.fn();
+      mockRepository.create = jest.fn().mockReturnValue(linkedTodo);
+      mockRepository.save = jest.fn().mockReturnValue(Promise.resolve(newTodo));
+
+      await service.createChildTodo(parentTodo.id, todoDto);
+      expect(service['findOne']).toHaveBeenNthCalledWith(1, parentTodo.id);
+
+      service['findOne'] = jest.fn().mockReturnValue(newTodo);
+
+      expect(await service.createChildTodo(parentTodo.id, todoDto)).toBe(
+        newTodo,
+      );
+    });
+  });
+
+  describe('findOne', () => {
+    it('should call findOne method on repository', async () => {
+      const id = '122e2d95-efee-4fb3-9038-1e3ffe972fc2';
+      const todoToFind = todos.find((todo) => todo.id === id);
+      await service['findOne'](id);
+
+      jest
+        .spyOn(mockRepository, 'findOne')
+        .mockReturnValueOnce(Promise.resolve(todoToFind));
+
+      expect(mockRepository.findOne).toHaveBeenCalledWith({
+        where: { id },
+        relations: [],
+      });
+    });
+
+    it('should throw NotFoundException when todo does not exists', async () => {
+      service['findOne'] = jest.fn().mockReturnValue(undefined);
+
+      try {
+        await service['findOne']('5');
+      } catch (error) {
+        expect(error).toBeInstanceOf(NotFoundException);
+        expect(error).toThrow(
+          expect.objectContaining({
+            response: { statusCode: 404, message: 'Not Found' },
+            status: 404,
+          }),
+        );
+      }
+    });
+
+    it('should return an todo with uuid 122e2d95-efee-4fb3-9038-1e3ffe972fc2', async () => {
+      expect(
+        await service['findOne']('122e2d95-efee-4fb3-9038-1e3ffe972fc2'),
+      ).toBe(todos[3]);
     });
   });
 });

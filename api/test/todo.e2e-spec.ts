@@ -15,6 +15,7 @@ import * as request from 'supertest';
 import { CreateTodoDto } from '../src/todos/dto/create-todo.dto';
 import { UpdateTodoDto } from '../src/todos/dto/update-todo.dto';
 import { NIL as NIL_UUID } from 'uuid';
+import { getManager } from 'typeorm';
 
 describe('TodoController (e2e)', () => {
   let app: INestApplication;
@@ -53,6 +54,25 @@ describe('TodoController (e2e)', () => {
     }),
   ];
 
+  const childTodos = [
+    new Todo({
+      id: 'b14f4477-aafe-4295-bdf5-b6efe27a016b',
+      title: 'child title 1',
+      description: 'child description 1',
+      priority: 2,
+      completed: 0,
+      parent: todos[0],
+    }),
+    new Todo({
+      id: '21e4569c-4b5c-4239-a29c-eb8c6ccc1f72',
+      title: 'child title 2',
+      description: 'child description 2',
+      priority: 2,
+      completed: 0,
+      parent: todos[0],
+    }),
+  ];
+
   beforeAll(async () => {
     moduleFixture = await Test.createTestingModule({
       imports: [
@@ -80,6 +100,7 @@ describe('TodoController (e2e)', () => {
   beforeEach(async () => {
     server = app.getHttpServer();
     await repository.save(todos);
+    await repository.save(childTodos);
   });
 
   afterEach(async () => {
@@ -225,6 +246,77 @@ describe('TodoController (e2e)', () => {
     it('should throw NotFoundException when a todo is not found', async () => {
       await request(server)
         .delete(`/todos/${NIL_UUID}`)
+        .expect((response: request.Response) => {
+          expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
+          expect(response.body).toStrictEqual(
+            new NotFoundException().getResponse(),
+          );
+        });
+    });
+  });
+
+  describe('/todos/:id/subtasks (GET)', () => {
+    it('should get parent todo with its children', async () => {
+      await request(server)
+        .get(`/todos/${todos[0].id}/subtasks`)
+        .expect((response: request.Response) => {
+          expect(response.statusCode).toBe(HttpStatus.OK);
+          expect(response.body.id).toBe(todos[0].id);
+          expect(response.body.children.length).toBe(childTodos.length);
+        });
+    });
+
+    it('should return empty array when parent todo has no children', async () => {
+      await request(server)
+        .get(`/todos/${todos[1].id}/subtasks`)
+        .expect((response: request.Response) => {
+          expect(response.statusCode).toBe(HttpStatus.OK);
+          expect(response.body.id).toBe(todos[1].id);
+          expect(response.body.children).toStrictEqual([]);
+        });
+    });
+
+    it('should throw NotFoundException when a parent todo is not found', async () => {
+      await request(server)
+        .get(`/todos/${NIL_UUID}/subtasks`)
+        .expect((response: request.Response) => {
+          expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
+          expect(response.body).toStrictEqual(
+            new NotFoundException().getResponse(),
+          );
+        });
+    });
+  });
+
+  describe('/todos/:id/subtasks (POST)', () => {
+    const newChildTodo: CreateTodoDto = {
+      title: 'new child todo',
+      description: 'new child description',
+      priority: 2,
+      completed: 0,
+    };
+
+    it('should create a new subtask for a specific parent todo', async () => {
+      await request(server)
+        .post(`/todos/${todos[0].id}/subtasks`)
+        .send(newChildTodo)
+        .expect((response: request.Response) => {
+          expect(response.statusCode).toBe(HttpStatus.CREATED);
+          expect(response.body).toMatchObject(newChildTodo);
+        });
+
+      await request(server)
+        .get(`/todos/${todos[0].id}/subtasks`)
+        .expect((response: request.Response) => {
+          expect(response.statusCode).toBe(HttpStatus.OK);
+          expect(response.body.children.length).toBe(childTodos.length + 1);
+        });
+    });
+
+    it('should throw NotFoundException when a parent todo is not found', async () => {
+      await request(server)
+        .post(`/todos/${NIL_UUID}/subtasks`)
+        .send(newChildTodo)
         .expect((response: request.Response) => {
           expect(response.statusCode).toBe(HttpStatus.NOT_FOUND);
           expect(response.body).toStrictEqual(

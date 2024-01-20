@@ -2,20 +2,38 @@ import {
   Body,
   Controller,
   Delete,
+  Get,
   Param,
   ParseUUIDPipe,
   Patch,
+  Post,
 } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { TodosService } from './todos.service';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { Todo } from './entities/todo.entity';
 import { EApiRoutes } from '../common/util/constants';
+import { CreateTodoDto } from './dto/create-todo.dto';
 
 @ApiTags('Todos')
 @Controller(EApiRoutes.Todos)
 export class TodosController {
   constructor(private readonly todosService: TodosService) {}
+
+  @Get(':id/subtasks')
+  public getTodoWithItsDescendants(
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ): Promise<Todo> {
+    return this.todosService.getTodoWithItsDescendants(id);
+  }
+
+  @Post(':id/subtasks')
+  public createChildTodo(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() createTodoDto: CreateTodoDto,
+  ): Promise<Todo> {
+    return this.todosService.createChildTodo(id, createTodoDto);
+  }
 
   @Patch(':id')
   public update(
