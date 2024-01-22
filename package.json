@@ -28,18 +28,18 @@
     }
   },
   "devDependencies": {
-    "@commitlint/cli": "^18.4.4",
-    "@commitlint/config-conventional": "^18.4.4",
-    "@commitlint/prompt": "^18.4.4",
-    "@commitlint/prompt-cli": "^18.4.4",
+    "@commitlint/cli": "^18.5.0",
+    "@commitlint/config-conventional": "^18.5.0",
+    "@commitlint/prompt": "^18.5.0",
+    "@commitlint/prompt-cli": "^18.5.0",
     "commitizen": "^4.3.0",
     "cz-git": "^1.8.0",
     "husky": "^8.0.3",
-    "prettier": "^3.2.2",
+    "prettier": "^3.2.4",
     "tsconfig-paths": "^4.2.0",
     "tsconfig-paths-jest": "^0.0.1"
   },
   "dependencies": {
-    "dotenv": "^16.3.1"
+    "dotenv": "^16.3.2"
   }
 }
