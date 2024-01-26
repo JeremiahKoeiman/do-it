@@ -10,6 +10,8 @@ import { LabelsModule } from './labels/labels.module';
 import { ProjectsModule } from './projects/projects.module';
 import { SectionTodosModule } from './section-todos/section-todos.module';
 import { ProjectSectionsModule } from './project-sections/project-sections.module';
+import { EventEmitterModule } from '@nestjs/event-emitter';
+import { EventListenersModule } from './listeners/event-listeners.module';
 
 @Module({
   imports: [
@@ -20,11 +22,13 @@ import { ProjectSectionsModule } from './project-sections/project-sections.modul
       useFactory: () =>
         isTestEnvironment ? testDataSourceOptions : dataSourceOptions,
     }),
+    EventEmitterModule.forRoot(),
     TodosModule,
     LabelsModule,
     ProjectsModule,
     SectionTodosModule,
     ProjectSectionsModule,
+    EventListenersModule,
   ],
 })
 export class AppModule {}
