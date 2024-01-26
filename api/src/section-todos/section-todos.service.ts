@@ -9,6 +9,9 @@ import { Repository } from 'typeorm';
 import { Todo } from '../todos/entities/todo.entity';
 import { CreateTodoDto } from '../todos/dto/create-todo.dto';
 import { isObjectEmpty } from '../common/util/functions';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { Todo as TodoEvent } from '../common/constants/events';
+import { TodoCreatedEvent } from '../events/todo-created.event';
 
 @Injectable()
 export class SectionTodosService {
@@ -17,6 +20,7 @@ export class SectionTodosService {
     private readonly sectionRepository: Repository<Section>,
     @InjectRepository(Todo)
     private readonly todoRepository: Repository<Todo>,
+    private readonly eventEmitter: EventEmitter2,
   ) {}
 
   public async getSectionTodos(sectionId: string): Promise<Todo[]> {
@@ -53,6 +57,8 @@ export class SectionTodosService {
     });
 
     const { id } = await this.todoRepository.save(newTodo);
+
+    this.eventEmitter.emit(TodoEvent.CREATED, new TodoCreatedEvent(id));
 
     return this.todoRepository.findOne({ where: { id } });
   }

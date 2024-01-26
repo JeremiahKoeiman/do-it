@@ -9,12 +9,16 @@ import { Repository } from 'typeorm';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { isObjectEmpty } from '../common/util/functions';
 import { CreateTodoDto } from './dto/create-todo.dto';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { Todo as TodoEvent } from '../common/constants/events';
+import { TodoCreatedEvent } from '../events/todo-created.event';
 
 @Injectable()
 export class TodosService {
   constructor(
     @InjectRepository(Todo)
     private readonly todoRepository: Repository<Todo>,
+    private readonly eventEmitter: EventEmitter2,
   ) {}
 
   public async update(id: string, updateTodoDto: UpdateTodoDto): Promise<Todo> {
@@ -82,6 +86,8 @@ export class TodosService {
     newChildTodo.parent = parentTodo;
 
     const { id } = await this.todoRepository.save(newChildTodo);
+
+    this.eventEmitter.emit(TodoEvent.CREATED, new TodoCreatedEvent(id));
 
     return await this.findOne(id);
   }

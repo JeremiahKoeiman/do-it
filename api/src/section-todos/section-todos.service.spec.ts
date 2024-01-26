@@ -7,6 +7,9 @@ import { getRepositoryToken } from '@nestjs/typeorm';
 import { Todo } from '../todos/entities/todo.entity';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { CreateTodoDto } from '../todos/dto/create-todo.dto';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { Todo as TodoEvent } from '../common/constants/events';
+import { TodoCreatedEvent } from '../events/todo-created.event';
 
 describe('SectionTodosService', () => {
   let service: SectionTodosService;
@@ -14,6 +17,9 @@ describe('SectionTodosService', () => {
     createMock<Repository<Section>>();
   let mockTodoRepository: DeepMocked<Repository<Todo>> =
     createMock<Repository<Todo>>();
+  let mockEventEmitter = {
+    emit: jest.fn(),
+  };
 
   const section = new Section({
     id: '49db1a63-09ba-41df-a65b-9649516dd44d',
@@ -67,6 +73,10 @@ describe('SectionTodosService', () => {
         {
           provide: getRepositoryToken(Todo),
           useValue: mockTodoRepository,
+        },
+        {
+          provide: EventEmitter2,
+          useValue: mockEventEmitter,
         },
       ],
     }).compile();
@@ -233,6 +243,45 @@ describe('SectionTodosService', () => {
         .mockReturnValueOnce(Promise.resolve(todo));
 
       expect(await service.createTodo(section.id, todoDto)).toBe(todo);
+    });
+
+    it('should emit todo.created event', async () => {
+      const todoDto: CreateTodoDto = {
+        title: 'title 5',
+        description: 'Description',
+        priority: 2,
+        completed: 0,
+      };
+
+      const todo = new Todo({
+        id: 'f91187c1-c41b-4e92-a18e-957455785b0b',
+        title: 'title 5',
+        description: 'Description',
+        priority: 2,
+        completed: 0,
+      });
+
+      const createdTodo = {
+        ...todo,
+        section,
+      } as unknown as Todo;
+
+      jest
+        .spyOn(mockSectionRepository, 'findOne')
+        .mockReturnValueOnce(Promise.resolve(section));
+
+      jest.spyOn(mockTodoRepository, 'create').mockReturnValueOnce(createdTodo);
+
+      jest
+        .spyOn(mockTodoRepository, 'save')
+        .mockReturnValueOnce(Promise.resolve(todo));
+
+      await service.createTodo(section.id, todoDto);
+
+      expect(mockEventEmitter.emit).toHaveBeenCalledWith(
+        TodoEvent.CREATED,
+        new TodoCreatedEvent(todo.id),
+      );
     });
   });
 });

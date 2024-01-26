@@ -9,11 +9,17 @@ import {
 } from '@nestjs/common/exceptions';
 import { Repository } from 'typeorm';
 import { CreateTodoDto } from './dto/create-todo.dto';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { Todo as TodoEvent } from '../common/constants/events';
+import { TodoCreatedEvent } from '../events/todo-created.event';
 
 describe('TodosService', () => {
   let service: TodosService;
   let mockRepository: DeepMocked<Repository<Todo>> =
     createMock<Repository<Todo>>();
+  let mockEventEmitter = {
+    emit: jest.fn(),
+  };
 
   const todos = [
     new Todo({
@@ -49,6 +55,10 @@ describe('TodosService', () => {
         {
           provide: getRepositoryToken(Todo),
           useValue: mockRepository,
+        },
+        {
+          provide: EventEmitter2,
+          useValue: mockEventEmitter,
         },
       ],
     }).compile();
@@ -330,6 +340,27 @@ describe('TodosService', () => {
 
       expect(await service.createChildTodo(parentTodo.id, todoDto)).toBe(
         newTodo,
+      );
+    });
+
+    it('should emit todo.created event', async () => {
+      service['findOne'] = jest
+        .fn()
+        .mockReturnValueOnce(Promise.resolve(parentTodo));
+
+      jest
+        .spyOn(mockRepository, 'create')
+        .mockReturnValueOnce(todoDto as unknown as Todo);
+
+      jest
+        .spyOn(mockRepository, 'save')
+        .mockReturnValueOnce(Promise.resolve(newTodo));
+
+      await service.createChildTodo(parentTodo.id, todoDto);
+
+      expect(mockEventEmitter.emit).toHaveBeenCalledWith(
+        TodoEvent.CREATED,
+        new TodoCreatedEvent(newTodo.id),
       );
     });
   });

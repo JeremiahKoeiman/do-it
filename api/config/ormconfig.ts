@@ -15,5 +15,4 @@ export const dataSourceOptions: DataSourceOptions = {
   logging: true, //TODO: disable for production,
 };
 
-const dataSource = new DataSource(dataSourceOptions);
-export default dataSource;
+export const dataSource = new DataSource(dataSourceOptions);
