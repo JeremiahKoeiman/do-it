@@ -10,7 +10,7 @@ updates:
           - '*'
 
   - package-ecosystem: 'npm'
-    directory: '/api'
+    directory: '/apps'
     schedule:
       interval: 'weekly'
     groups:
