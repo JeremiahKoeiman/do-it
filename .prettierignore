@@ -1,2 +1,4 @@
-/api/dist
-/api/node_modules
+# Add files here to ignore them from prettier formatting
+/dist
+/coverage
+/.nx
