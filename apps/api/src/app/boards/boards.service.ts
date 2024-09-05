@@ -5,12 +5,16 @@ import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UpdateBoardDto } from './dto/update-board.dto';
 import { isObjectEmpty } from '../common/util/functions';
+import { Section } from '../section/entities/section.entity';
+import { CreateSectionDto } from '../section/dto/create-section.dto';
 
 @Injectable()
 export class BoardsService {
   constructor(
     @InjectRepository(Board)
-    private readonly boardRepository: Repository<Board>
+    private readonly boardRepository: Repository<Board>,
+    @InjectRepository(Section)
+    private readonly sectionRepository: Repository<Section>
   ) {}
 
   public createBoard(createBoardDto: CreateBoardDto): Promise<Board> {
@@ -77,5 +81,41 @@ export class BoardsService {
 
   public async deleteBoard(boardId: string): Promise<Board> {
     return this.boardRepository.remove(await this.findOne(boardId));
+  }
+
+  public async getSectionsFromBoard(boardId: string): Promise<Board> {
+    const board = await this.boardRepository.findOne({
+      where: { id: boardId },
+      relations: {
+        sections: true
+      }
+    });
+
+    if (!board) {
+      throw new NotFoundException();
+    }
+
+    return board;
+  }
+
+  public async createSectionForBoard(boardId: string, createSectionDto: CreateSectionDto): Promise<Section> {
+    if (isObjectEmpty(createSectionDto)) {
+      throw new BadRequestException();
+    }
+
+    const board = await this.boardRepository.findOne({
+      where: { id: boardId }
+    });
+
+    if (!board) {
+      throw new NotFoundException();
+    }
+
+    const { id } = await this.sectionRepository.save({
+      ...createSectionDto,
+      board
+    });
+
+    return this.sectionRepository.findOne({ where: { id } });
   }
 }

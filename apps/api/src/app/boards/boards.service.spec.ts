@@ -5,10 +5,12 @@ import { DeepMocked, createMock } from '@golevelup/ts-jest';
 import { Repository } from 'typeorm';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { Section } from '../section/entities/section.entity';
 
 describe('BoardsService', () => {
   let service: BoardsService;
   let mockBoardRepository: DeepMocked<Repository<Board>> = createMock<Repository<Board>>();
+  let mockSectionRepository: DeepMocked<Repository<Section>> = createMock<Repository<Section>>();
 
   const boards = [
     new Board({
@@ -36,6 +38,10 @@ describe('BoardsService', () => {
         {
           provide: getRepositoryToken(Board),
           useValue: mockBoardRepository
+        },
+        {
+          provide: getRepositoryToken(Section),
+          useValue: mockSectionRepository
         }
       ]
     }).compile();
