@@ -16,12 +16,12 @@ import { BaseEntity } from '../../base';
 import { Section } from '../../section/entities/section.entity';
 
 @Entity()
-export class Project extends BaseEntity {
+export class Board extends BaseEntity {
   @Factory(faker => faker.lorem.word())
   @Column('varchar', { length: 100 })
   public name: string;
 
-  @OneToMany(() => Section, section => section.project)
+  @OneToMany(() => Section, section => section.board)
   public sections?: Relation<Section[]>;
 
   @Factory(faker => faker.date.recent())
@@ -46,7 +46,7 @@ export class Project extends BaseEntity {
   })
   public deletedAt?: Date;
 
-  constructor(partial: Partial<Project>) {
+  constructor(partial: Partial<Board>) {
     super();
     Object.assign(this, partial);
   }

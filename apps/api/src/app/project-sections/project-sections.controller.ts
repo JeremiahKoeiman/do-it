@@ -2,7 +2,7 @@ import { Controller, Get, Post, Body, Param, ParseUUIDPipe } from '@nestjs/commo
 import { ProjectSectionsService } from './project-sections.service';
 import { EApiRoutes } from '../common/util/constants';
 import { ApiTags } from '@nestjs/swagger';
-import { Project } from '../projects/entities/project.entity';
+import { Project } from '../board/entities/boards.entity';
 import { CreateSectionDto } from '../section/dto/create-section.dto';
 import { Section } from '../section/entities/section.entity';
 

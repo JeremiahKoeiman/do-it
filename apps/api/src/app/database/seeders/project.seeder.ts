@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataFactory, Seeder } from 'nestjs-seeder';
 import { Repository } from 'typeorm';
-import { Project } from '../../projects/entities/project.entity';
+import { Project } from '../../board/entities/boards.entity';
 import { Section } from '../../section/entities/section.entity';
 import { Todo } from '../../todos/entities/todo.entity';
 

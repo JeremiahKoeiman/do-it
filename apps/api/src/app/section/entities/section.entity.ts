@@ -1,7 +1,7 @@
 import { Column, Entity, ManyToOne, OneToMany, Relation } from 'typeorm';
 import { BaseEntity } from '../../base';
 import { Factory } from 'nestjs-seeder';
-import { Project } from '../../projects/entities/project.entity';
+import { Board } from '../../boards/entities/boards.entity';
 import { Todo } from '../../todos/entities/todo.entity';
 
 @Entity()
@@ -10,11 +10,11 @@ export class Section extends BaseEntity {
   @Column('varchar', { length: 100 })
   public name: string;
 
-  @ManyToOne(() => Project, project => project.sections, {
+  @ManyToOne(() => Board, board => board.sections, {
     cascade: true,
     onDelete: 'CASCADE'
   })
-  public project?: Relation<Project>;
+  public board?: Relation<Board>;
 
   @OneToMany(() => Todo, todo => todo.section)
   public todos?: Relation<Todo[]>;

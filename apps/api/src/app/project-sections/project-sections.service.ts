@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Project } from '../projects/entities/project.entity';
+import { Project } from '../board/entities/boards.entity';
 import { Repository } from 'typeorm';
 import { Section } from '../section/entities/section.entity';
 import { isObjectEmpty } from '../common/util/functions';
