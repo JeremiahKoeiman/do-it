@@ -1,17 +1,17 @@
-import { ProjectsController } from './projects.controller';
-import { ProjectsService } from './projects.service';
+import { BoardsController } from './boards.controller';
+import { BoardsService } from './boards.service';
 import { createMockService } from '../common/util/mockService';
-import { Project } from './entities/project.entity';
+import { Board } from './entities/boards.entity';
 
-describe('ProjectsController', () => {
-  let controller: ProjectsController;
-  const service: ProjectsService = createMockService<ProjectsService>({
-    createProject: jest.fn(),
-    deleteProject: jest.fn()
+describe('BoardsController', () => {
+  let controller: BoardsController;
+  const service: BoardsService = createMockService<BoardsService>({
+    createBoard: jest.fn(),
+    deleteBoard: jest.fn()
   });
 
   beforeEach(() => {
-    controller = new ProjectsController(service);
+    controller = new BoardsController(service);
   });
 
   it('should be defined', () => {
@@ -29,20 +29,20 @@ describe('ProjectsController', () => {
   });
 
   it('should call create method of service with body', async () => {
-    const project = new Project({
+    const board = new Board({
       id: 'c7389fc1-0cb7-4ed9-b5e5-d40533d330ca',
       name: 'title 1'
     });
-    await controller.createProject(project);
-    expect(service.createProject).toHaveBeenCalledWith(project);
+    await controller.createBoard(board);
+    expect(service.createBoard).toHaveBeenCalledWith(board);
   });
 
   it('should call update method of service with uuid and body', async () => {
-    const project = new Project({
+    const board = new Board({
       name: 'title 12'
     });
-    await controller.update('0939a10f-6330-49e6-a4a1-76f7e8128b2b', project);
-    expect(service.update).toHaveBeenCalledWith('0939a10f-6330-49e6-a4a1-76f7e8128b2b', project);
+    await controller.update('0939a10f-6330-49e6-a4a1-76f7e8128b2b', board);
+    expect(service.update).toHaveBeenCalledWith('0939a10f-6330-49e6-a4a1-76f7e8128b2b', board);
   });
 
   it('should call archive method of service with uuid', async () => {
@@ -55,8 +55,8 @@ describe('ProjectsController', () => {
     expect(service.restore).toHaveBeenCalledWith('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
   });
 
-  it('should call deleteProject method of service with uuid', async () => {
-    await controller.deleteProject('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
-    expect(service.deleteProject).toHaveBeenCalledWith('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
+  it('should call deleteBoard method of service with uuid', async () => {
+    await controller.deleteBoard('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
+    expect(service.deleteBoard).toHaveBeenCalledWith('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
   });
 });

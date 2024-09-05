@@ -5,7 +5,7 @@ import { TodosModule } from './todos/todos.module';
 import * as path from 'path';
 import { isTestEnvironment } from './common/util/functions';
 import { LabelsModule } from './labels/labels.module';
-import { ProjectsModule } from './projects/projects.module';
+import { BoardsModule } from './boards/boards.module';
 import { SectionTodosModule } from './section-todos/section-todos.module';
 import { ProjectSectionsModule } from './project-sections/project-sections.module';
 import { EventEmitterModule } from '@nestjs/event-emitter';
@@ -24,7 +24,7 @@ import { dataSourceOptions } from './config/ormconfig';
     EventEmitterModule.forRoot(),
     TodosModule,
     LabelsModule,
-    ProjectsModule,
+    BoardsModule,
     SectionTodosModule,
     ProjectSectionsModule,
     EventListenersModule

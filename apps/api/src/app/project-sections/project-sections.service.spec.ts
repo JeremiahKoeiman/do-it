@@ -4,7 +4,7 @@ import { DeepMocked, createMock } from '@golevelup/ts-jest';
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Project } from '../projects/entities/project.entity';
+import { Project } from '../board/entities/boards.entity';
 import { CreateSectionDto } from '../section/dto/create-section.dto';
 import { Section } from '../section/entities/section.entity';
 
