@@ -7,7 +7,6 @@ import { isTestEnvironment } from './common/util/functions';
 import { LabelsModule } from './labels/labels.module';
 import { BoardsModule } from './boards/boards.module';
 import { SectionTodosModule } from './section-todos/section-todos.module';
-import { ProjectSectionsModule } from './project-sections/project-sections.module';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 import { EventListenersModule } from './listeners/event-listeners.module';
 import { testDataSourceOptions } from './config/test.ormconfig';
@@ -26,7 +25,6 @@ import { dataSourceOptions } from './config/ormconfig';
     LabelsModule,
     BoardsModule,
     SectionTodosModule,
-    ProjectSectionsModule,
     EventListenersModule
   ]
 })

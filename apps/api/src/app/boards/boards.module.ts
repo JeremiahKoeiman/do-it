@@ -3,9 +3,10 @@ import { BoardsService } from './boards.service';
 import { BoardsController } from './boards.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Board } from './entities/boards.entity';
+import { Section } from '../section/entities/section.entity';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Board])],
+  imports: [TypeOrmModule.forFeature([Board, Section])],
   controllers: [BoardsController],
   providers: [BoardsService]
 })

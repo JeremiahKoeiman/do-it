@@ -2,12 +2,15 @@ import { BoardsController } from './boards.controller';
 import { BoardsService } from './boards.service';
 import { createMockService } from '../common/util/mockService';
 import { Board } from './entities/boards.entity';
+import { CreateSectionDto } from '../section/dto/create-section.dto';
 
 describe('BoardsController', () => {
   let controller: BoardsController;
   const service: BoardsService = createMockService<BoardsService>({
     createBoard: jest.fn(),
-    deleteBoard: jest.fn()
+    deleteBoard: jest.fn(),
+    createSectionForBoard: jest.fn(),
+    getSectionsFromBoard: jest.fn()
   });
 
   beforeEach(() => {
@@ -58,5 +61,21 @@ describe('BoardsController', () => {
   it('should call deleteBoard method of service with uuid', async () => {
     await controller.deleteBoard('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
     expect(service.deleteBoard).toHaveBeenCalledWith('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
+  });
+
+  it('should call createSectionForBoard method of service with board uuid and createSectionDto', async () => {
+    const section = {
+      name: 'section name'
+    } as CreateSectionDto;
+
+    await controller.createSectionForBoard('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae', section);
+
+    expect(service.createSectionForBoard).toHaveBeenCalledWith('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae', section);
+  });
+
+  it('should call getSectionsFromBoard method on service with board uuid', async () => {
+    await controller.getSectionsFromBoard('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
+
+    expect(service.getSectionsFromBoard).toHaveBeenCalledWith('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae');
   });
 });
