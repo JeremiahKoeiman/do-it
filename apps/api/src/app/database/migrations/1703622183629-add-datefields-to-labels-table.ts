@@ -1,8 +1,10 @@
 import { MigrationInterface, QueryRunner, TableColumn } from 'typeorm';
 
 export class AddDatefieldsToLabelsTable1703622183629 implements MigrationInterface {
-  public async up(queryRunner: QueryRunner): Promise<void> {
-    queryRunner.addColumns('label', [
+  private tableColumns: TableColumn[];
+
+  constructor() {
+    this.tableColumns = [
       new TableColumn({
         name: 'createdAt',
         isNullable: false,
@@ -18,10 +20,14 @@ export class AddDatefieldsToLabelsTable1703622183629 implements MigrationInterfa
         isNullable: true,
         type: 'datetime'
       })
-    ]);
+    ];
+  }
+
+  public async up(queryRunner: QueryRunner): Promise<void> {
+    await queryRunner.addColumns('label', this.tableColumns);
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
-    queryRunner.dropTable('label');
+    await queryRunner.dropColumns('label', this.tableColumns);
   }
 }

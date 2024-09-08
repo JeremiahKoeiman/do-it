@@ -13,6 +13,7 @@ export class AddSectionRelationToTodosTable1704743106853 implements MigrationInt
     );
 
     const foreignKey = new TableForeignKey({
+      name: 'sectionId',
       columnNames: ['sectionId'],
       referencedColumnNames: ['id'],
       referencedTableName: 'section',

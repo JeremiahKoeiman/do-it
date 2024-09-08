@@ -5,7 +5,8 @@
   "scripts": {
     "prepare": "husky",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "typeorm": "npx typeorm-ts-node-commonjs -d ./apps/api/src/app/config/ormconfig.ts"
+    "typeorm": "npx typeorm-ts-node-commonjs -d ./apps/api/src/app/config/ormconfig.ts",
+    "migration:create": "npx typeorm-ts-node-commonjs migration:create"
   },
   "repository": {
     "type": "git",

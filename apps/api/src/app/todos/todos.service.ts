@@ -17,6 +17,16 @@ export class TodosService {
     private readonly eventEmitter: EventEmitter2
   ) {}
 
+  public async create(createTodoDto: CreateTodoDto): Promise<Todo> {
+    const newTodo = this.todoRepository.create(createTodoDto);
+
+    await this.todoRepository.save(newTodo);
+
+    this.eventEmitter.emit(TodoEvent.CREATED, new TodoCreatedEvent(newTodo.id));
+
+    return newTodo;
+  }
+
   public async update(id: string, updateTodoDto: UpdateTodoDto): Promise<Todo> {
     if (isObjectEmpty(updateTodoDto)) {
       throw new BadRequestException();

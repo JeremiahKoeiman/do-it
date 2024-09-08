@@ -26,12 +26,12 @@ export class BoardSeeder implements Seeder {
 
     for (const board of savedBoards) {
       const generatedSections = DataFactory.createForClass(Section).generate(Math.floor(Math.random() * 5));
-      const sectionsAssociatedWithProject = generatedSections.map(section => ({
+      const sectionsAssociatedWithBoard = generatedSections.map(section => ({
         ...section,
         board
       }));
 
-      sections.push(...sectionsAssociatedWithProject);
+      sections.push(...sectionsAssociatedWithBoard);
     }
 
     const savedSections = await this.sectionRepository.save(sections);

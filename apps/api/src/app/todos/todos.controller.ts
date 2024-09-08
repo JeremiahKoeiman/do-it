@@ -11,14 +11,9 @@ import { CreateTodoDto } from './dto/create-todo.dto';
 export class TodosController {
   constructor(private readonly todosService: TodosService) {}
 
-  @Get(':id/subtasks')
-  public getTodoWithItsDescendants(@Param('id', new ParseUUIDPipe()) id: string): Promise<Todo> {
-    return this.todosService.getTodoWithItsDescendants(id);
-  }
-
-  @Post(':id/subtasks')
-  public createChildTodo(@Param('id', new ParseUUIDPipe()) id: string, @Body() createTodoDto: CreateTodoDto): Promise<Todo> {
-    return this.todosService.createChildTodo(id, createTodoDto);
+  @Post()
+  public create(@Body() createTodoDto: CreateTodoDto): Promise<Todo> {
+    return this.todosService.create(createTodoDto);
   }
 
   @Patch(':id')
@@ -39,5 +34,15 @@ export class TodosController {
   @Delete(':id')
   public remove(@Param('id', new ParseUUIDPipe()) id: string): Promise<Todo> {
     return this.todosService.remove(id);
+  }
+
+  @Get(':id/subtasks')
+  public getTodoWithItsDescendants(@Param('id', new ParseUUIDPipe()) id: string): Promise<Todo> {
+    return this.todosService.getTodoWithItsDescendants(id);
+  }
+
+  @Post(':id/subtasks')
+  public createChildTodo(@Param('id', new ParseUUIDPipe()) id: string, @Body() createTodoDto: CreateTodoDto): Promise<Todo> {
+    return this.todosService.createChildTodo(id, createTodoDto);
   }
 }
