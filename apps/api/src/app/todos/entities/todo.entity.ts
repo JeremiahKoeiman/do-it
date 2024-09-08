@@ -77,7 +77,7 @@ export class Todo extends BaseEntity {
     onDelete: 'CASCADE',
     nullable: true
   })
-  public section?: Section;
+  public section?: Relation<Section>;
 
   @TreeChildren()
   public children: Relation<Todo[]>;

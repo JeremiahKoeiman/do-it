@@ -1,6 +1,12 @@
 import { MigrationInterface, QueryRunner, Table, TableForeignKey } from 'typeorm';
 
 export class CreateSectionTable1703708623350 implements MigrationInterface {
+  private foreignKeyName: string;
+
+  constructor() {
+    this.foreignKeyName = 'projectId';
+  }
+
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.createTable(
       new Table({
@@ -33,6 +39,7 @@ export class CreateSectionTable1703708623350 implements MigrationInterface {
     );
 
     const foreignKey = new TableForeignKey({
+      name: this.foreignKeyName,
       columnNames: ['projectId'],
       referencedColumnNames: ['id'],
       referencedTableName: 'project',
