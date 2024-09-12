@@ -1,6 +1,7 @@
-export enum EApiRoutes {
+export enum ApiRoutes {
   Todos = 'todos',
   Labels = 'labels',
   Sections = 'sections',
-  Boards = 'boards'
+  Boards = 'boards',
+  Users = 'users'
 }

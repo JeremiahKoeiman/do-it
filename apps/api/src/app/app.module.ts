@@ -11,6 +11,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { EventListenersModule } from './listeners/event-listeners.module';
 import { testDataSourceOptions } from './config/test.ormconfig';
 import { dataSourceOptions } from './config/ormconfig';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -25,7 +26,8 @@ import { dataSourceOptions } from './config/ormconfig';
     LabelsModule,
     BoardsModule,
     SectionTodosModule,
-    EventListenersModule
+    EventListenersModule,
+    UsersModule
   ]
 })
 export class AppModule {}
