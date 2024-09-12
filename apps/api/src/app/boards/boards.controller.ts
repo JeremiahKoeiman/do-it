@@ -4,12 +4,12 @@ import { CreateBoardDto } from './dto/create-board.dto';
 import { UpdateBoardDto } from './dto/update-board.dto';
 import { ApiTags } from '@nestjs/swagger';
 import { Board } from './entities/boards.entity';
-import { EApiRoutes } from '../common/util/constants';
+import { ApiRoutes } from '../common/util/constants';
 import { CreateSectionDto } from '../section/dto/create-section.dto';
 import { Section } from '../section/entities/section.entity';
 
 @ApiTags('Boards')
-@Controller(EApiRoutes.Boards)
+@Controller(ApiRoutes.Boards)
 export class BoardsController {
   constructor(private readonly boardsService: BoardsService) {}
 
