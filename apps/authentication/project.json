@@ -1,0 +1,56 @@
+{
+  "name": "authentication",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/authentication/src",
+  "projectType": "application",
+  "tags": ["scope:authentication"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:swc",
+      "defaultConfiguration": "development",
+      "options": {
+        "outputPath": "dist/apps/authentication",
+        "main": "src/main.ts",
+        "tsConfig": "apps/authentication/tsconfig.app.json",
+        "assets": ["src/assets"]
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "authentication:build:development",
+          "swcrc": "apps/authentication/.dev.swcrc"
+        },
+        "production": {
+          "buildTarget": "authentication:build:production",
+          "swcrc": "apps/authentication/.prod.swcrc"
+        }
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nest start",
+        "watch": true,
+        "config": "apps/authentication/nest-cli.json",
+        "path": "apps/authentication/tsconfig.app.json",
+        "entryFile": "apps/authentication/src/main.js"
+      }
+    },
+    "test": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "authentication:build",
+        "runBuildTargetDependencies": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "authentication:build:development"
+        },
+        "production": {
+          "buildTarget": "authentication:build:production"
+        }
+      }
+    }
+  }
+}
