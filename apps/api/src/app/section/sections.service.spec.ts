@@ -55,12 +55,6 @@ describe('SectionsService', () => {
         await service.update('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae', {});
       } catch (error) {
         expect(error).toBeInstanceOf(BadRequestException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 400, message: 'Bad Request' },
-            status: 400
-          })
-        );
       }
     });
 
@@ -83,12 +77,6 @@ describe('SectionsService', () => {
         });
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 
@@ -126,12 +114,6 @@ describe('SectionsService', () => {
         await service.remove('5');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrow(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 

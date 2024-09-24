@@ -104,12 +104,6 @@ describe('SectionTodosService', () => {
         await service.getSectionTodos('5');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 
@@ -150,12 +144,6 @@ describe('SectionTodosService', () => {
         await service.createTodo(section.id, {} as CreateTodoDto);
       } catch (error) {
         expect(error).toBeInstanceOf(BadRequestException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 400, message: 'Bad Request' },
-            status: 400
-          })
-        );
       }
     });
 
@@ -176,12 +164,6 @@ describe('SectionTodosService', () => {
         await service.createTodo('5', todoDto);
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 

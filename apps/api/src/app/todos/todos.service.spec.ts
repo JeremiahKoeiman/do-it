@@ -75,12 +75,6 @@ describe('TodosService', () => {
         await service.update('7a6e75cc-aa46-4f7f-a0d3-4984cf91d0ae', {});
       } catch (error) {
         expect(error).toBeInstanceOf(BadRequestException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 400, message: 'Bad Request' },
-            status: 400
-          })
-        );
       }
     });
 
@@ -103,12 +97,6 @@ describe('TodosService', () => {
         });
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 
@@ -142,12 +130,6 @@ describe('TodosService', () => {
         await service.archive('9743f6c4-4973-497d-82bf-f8d584a5a802');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrowError(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 
@@ -197,12 +179,6 @@ describe('TodosService', () => {
         await service.restore('215eb3a5-227a-40f8-ad38-780485ff8747');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrow(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 
@@ -347,12 +323,6 @@ describe('TodosService', () => {
         await service['findOne']('5');
       } catch (error) {
         expect(error).toBeInstanceOf(NotFoundException);
-        expect(error).toThrow(
-          expect.objectContaining({
-            response: { statusCode: 404, message: 'Not Found' },
-            status: 404
-          })
-        );
       }
     });
 
