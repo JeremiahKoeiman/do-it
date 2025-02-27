@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "components": ["./dist/components"]
+    }
+  },
+  "files": [],
+  "references": [
+    //  Apps
+    { "path": "./projects/apps/shipment-dashboard/tsconfig.editor.json" },
+    { "path": "./projects/apps/api/tsconfig.editor.json" },
+
+    // Libs
+    { "path": "./projects/libs/components/tsconfig.editor.json" },
+    { "path": "./projects/libs/utilities/tsconfig.editor.json" },
+    { "path": "./projects/libs/authentication/tsconfig.editor.json" }
+  ]
+}

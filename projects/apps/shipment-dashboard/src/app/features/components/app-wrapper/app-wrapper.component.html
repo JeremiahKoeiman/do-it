@@ -1,0 +1,15 @@
+<div class="flex h-dvh">
+  <div class="flex size-full flex-col overflow-x-hidden">
+    <sd-top-bar (qlsClick)="toggleSidebar()"></sd-top-bar>
+
+    <div class="relative flex">
+      @if (sidebarToggle$ | async) {
+        <sd-side-bar class="z-10" />
+      }
+
+      <div class="flex size-full flex-col p-4">
+        <router-outlet />
+      </div>
+    </div>
+  </div>
+</div>

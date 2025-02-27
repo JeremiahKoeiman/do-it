@@ -1,0 +1,75 @@
+{
+  "COMMON": {
+    "EMAIL-ADDRESS": "E-mail adres",
+    "PASSWORD": "Wachtwoord",
+    "NAME": "Naam",
+    "COMPANYNAME": "Bedrijfsnaam",
+    "HOUSENUMBER": "Huisnummer",
+    "STREET": "Straat",
+    "POSTALCODE": "Postcode",
+    "LOCALITY": "Woonplaats",
+    "COUNTRY": {
+      "HEADING": "Land",
+      "PLACEHOLDER": "Begin met typen... (vb. Netherlands)"
+    },
+    "PHONE": "Telefoonnummer",
+    "PRODUCT": "Product"
+  },
+  "VALIDATION": {
+    "REQUIRED": "Dit veld is verplicht",
+    "EMAIL": "Ongeldige e-mail adres"
+  },
+  "TOP-BAR": {
+    "HEADER": "Zendingen dashboard"
+  },
+  "SIDE-BAR": {
+    "SHIPMENTS": "Zendingen",
+    "HOME": "Home",
+    "SETTINGS": "Instellingen",
+    "COMPONENTS-OVERVIEW": "Components"
+  },
+  "WELCOME": {
+    "HEADER": "Welkom bij het zendingen dashboard!",
+    "SUB-TEXT": "Klik op het hamburger icoon in de hoek links boven in om de sidebar te openen en te kunnen navigeren"
+  },
+  "SHIPMENTS": {
+    "SHIPMENT": "Zending",
+    "TRACKING-URL": "Tracking URL",
+    "BRAND-NAME": "Merknaam",
+    "RECEIVER": "Ontvanger",
+    "RECEIVER-ADDRESS": "Adres",
+    "CREATED": "Aangemaakt",
+    "PRIMARY-CTA": "Zie details",
+    "CREATE-NEW": "Aanmaken",
+    "SENDER": "Afzender",
+    "WEIGHT-IN-GRAMS": "Gewicht in gram",
+    "COD-AMOUNT": "Remboursbedrag in euro's",
+    "CUSTOMS-INVOICE-NUMBER": "Douane factuurnummer",
+    "CUSTOMS-SHIPMENT-TYPE": "Verzend type",
+    "ALERT": {
+      "SUCCESS": "Zending is opgeslagen!",
+      "DANGER": "Oeps! Er is iets misgegaan"
+    }
+  },
+  "PAGINATION": {
+    "FIRST-PAGE": "Eerste pagina",
+    "ITEMS-PER-PAGE": "Items per pagina:",
+    "LAST-PAGE": "Laatste pagina",
+    "NEXT-PAGE": "Volgende pagina",
+    "PREVIOUS-PAGE": "Vorige pagina",
+    "PAGE-OF-PAGES": "Pagina {{ pageNumber }} van {{ totalPages }}"
+  },
+  "PAGE-NOT-FOUND": {
+    "HEADING": "404",
+    "SUB-TEXT": "Pagina niet gevonden"
+  },
+  "SETTINGS": {
+    "HEADING": "Instellingen",
+    "LANGUAGE": {
+      "HEADING": "Taal",
+      "NL": "Nederlands",
+      "EN": "Engels"
+    },
+    "SAVE": "Opslaan"
+  }
+}

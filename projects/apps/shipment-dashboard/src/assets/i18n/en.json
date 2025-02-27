@@ -1,0 +1,75 @@
+{
+  "COMMON": {
+    "EMAIL-ADDRESS": "Email address",
+    "PASSWORD": "Password",
+    "NAME": "Name",
+    "COMPANYNAME": "Company name",
+    "HOUSENUMBER": "Housenumber",
+    "STREET": "Street",
+    "POSTALCODE": "Postalcode",
+    "LOCALITY": "City",
+    "COUNTRY": {
+      "HEADING": "Country",
+      "PLACEHOLDER": "Begin with typing... (eg. Netherlands)"
+    },
+    "PHONE": "Phone number",
+    "PRODUCT": "Product"
+  },
+  "VALIDATION": {
+    "REQUIRED": "This field is required",
+    "EMAIL": "Invalid email address"
+  },
+  "TOP-BAR": {
+    "HEADER": "Shipment dashboard"
+  },
+  "SIDE-BAR": {
+    "SHIPMENTS": "Shipments",
+    "HOME": "Home",
+    "SETTINGS": "Settings",
+    "COMPONENTS-OVERVIEW": "Components"
+  },
+  "WELCOME": {
+    "HEADER": "Welcome to the shipment dashboard!",
+    "SUB-TEXT": "Click on the hamburger icon in the top left corner to open the sidebar and navigate"
+  },
+  "SHIPMENTS": {
+    "SHIPMENT": "Shipment",
+    "TRACKING-URL": "Tracking URL",
+    "BRAND-NAME": "Brand name",
+    "RECEIVER": "Receiver",
+    "RECEIVER-ADDRESS": "Address",
+    "CREATED": "Created",
+    "VIEW-SHIPMENT-DETAILS": "View details",
+    "CREATE-NEW": "Create",
+    "SENDER": "Sender",
+    "WEIGHT-IN-GRAMS": "Weight in grams",
+    "COD-AMOUNT": "Cash on delivery in euros",
+    "CUSTOMS-INVOICE-NUMBER": "Customs invoice number",
+    "CUSTOMS-SHIPMENT-TYPE": "Shipment type",
+    "ALERT": {
+      "SUCCESS": "Shipment is saved!",
+      "DANGER": "Oops! Something went wrong"
+    }
+  },
+  "PAGINATION": {
+    "FIRST-PAGE": "First page",
+    "ITEMS-PER-PAGE": "Items per page:",
+    "LAST-PAGE": "Last page",
+    "NEXT-PAGE": "Next page",
+    "PREVIOUS-PAGE": "Previous page",
+    "PAGE-OF-PAGES": "Page {{ pageNumber }} of {{ totalPages }}"
+  },
+  "PAGE-NOT-FOUND": {
+    "HEADING": "404",
+    "SUB-TEXT": "Page not found"
+  },
+  "SETTINGS": {
+    "HEADING": "Settings",
+    "LANGUAGE": {
+      "HEADING": "Language",
+      "NL": "Dutch",
+      "EN": "English"
+    },
+    "SAVE": "Save"
+  }
+}

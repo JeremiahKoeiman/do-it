@@ -1,20 +1,19 @@
 {
-  "compileOnSave": false,
+  "extends": "./tsconfig.base.compiler-options.json",
   "compilerOptions": {
-    "rootDir": ".",
-    "sourceMap": true,
-    "declaration": false,
-    "moduleResolution": "node",
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "importHelpers": true,
-    "target": "es2015",
-    "module": "esnext",
-    "lib": ["es2020", "dom"],
-    "skipLibCheck": true,
-    "skipDefaultLibCheck": true,
     "baseUrl": ".",
-    "paths": {}
-  },
-  "exclude": ["node_modules", "tmp"]
+    "paths": {
+      // Applications
+      "#sd/app/*": ["./projects/apps/shipment-dashboard/src/app/*"],
+      "#sd/assets/*": ["./projects/apps/shipment-dashboard/src/assets/*"],
+      "#sd/environment": ["./projects/apps/shipment-dashboard/src/environments/environment.ts"],
+
+      "#api/*": ["./projects/apps/api/src/app/*"],
+
+      // Libraries
+      "@org/components/*": ["./projects/libs/components/*"],
+      "@org/utilities/*": ["./projects/libs/utilities/*"],
+      "@org/authentication/*": ["./projects/libs/authentication/*"]
+    }
+  }
 }
