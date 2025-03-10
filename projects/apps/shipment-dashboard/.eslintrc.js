@@ -26,6 +26,12 @@ module.exports = {
             style: 'kebab-case'
           }
         ],
+        '@angular-eslint/component-class-suffix': [
+          'error',
+          {
+            suffixes: ['Container', 'Component', 'Pipe', 'Directive', 'Service', 'Dialog']
+          }
+        ]
       }
     },
     {

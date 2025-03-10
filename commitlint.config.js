@@ -22,7 +22,6 @@ const Configuration = {
     'type-empty': [2, 'never'],
     'type-min-length': [2, 'always', 2],
     'header-max-length': [2, 'always', 150],
-    'references-empty': [2, 'never', ['#']],
     'subject-case': [1, 'always', ['lower-case']],
     'subject-empty': [2, 'never'],
     'subject-min-length': [2, 'always', 5]

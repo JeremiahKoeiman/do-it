@@ -1,7 +1,7 @@
-/* eslint-disable */
+// eslint-disable
 export default {
   displayName: 'api',
-  preset: '../../jest.preset.js',
+  preset: '../../../jest.preset.js',
   clearMocks: true,
   testEnvironment: 'node',
   transform: {

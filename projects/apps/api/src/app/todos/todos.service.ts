@@ -1,13 +1,16 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Todo } from './entities/todo.entity';
-import { Repository } from 'typeorm';
-import { UpdateTodoDto } from './dto/update-todo.dto';
-import { isObjectEmpty } from '../common/util/functions';
-import { CreateTodoDto } from './dto/create-todo.dto';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
+import { InjectRepository } from '@nestjs/typeorm';
+
+import { Repository } from 'typeorm';
+
 import { Todo as TodoEvent } from '../common/constants/events';
+import { isObjectEmpty } from '../common/util/functions';
 import { TodoCreatedEvent } from '../events/todo-created.event';
+
+import { CreateTodoDto } from './dto/create-todo.dto';
+import { UpdateTodoDto } from './dto/update-todo.dto';
+import { Todo } from './entities/todo.entity';
 
 @Injectable()
 export class TodosService {

@@ -37,6 +37,6 @@
     "./src/jest-setup.ts$",
     "./**/jest-setup.ts$",
     ".*.js$",
-    "./src/app/common/database/"
+    "./src/app/database/"
   ]
 }

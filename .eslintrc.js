@@ -21,23 +21,17 @@ module.exports = {
       parser: '@typescript-eslint/parser',
       extends: ['plugin:@nx/typescript'],
       rules: {
-        "@nx/enforce-module-boundaries": [
-          "error",
-          {
-            "enforceBuildableLibDependency": true,
-            "allow": [],
-            "depConstraints": [
-              {
-                "sourceTag": "*",
-                "onlyDependOnLibsWithTags": ["*"]
-              }
-            ]
-          }
-        ],
-        '@angular-eslint/component-class-suffix': [
+        '@nx/enforce-module-boundaries': [
           'error',
           {
-            suffixes: ['Container', 'Component', 'Pipe', 'Directive', 'Service', 'Dialog']
+            enforceBuildableLibDependency: true,
+            allow: [],
+            depConstraints: [
+              {
+                sourceTag: '*',
+                onlyDependOnLibsWithTags: ['*']
+              }
+            ]
           }
         ],
         '@stylistic/js/arrow-parens': [2, 'as-needed'],
