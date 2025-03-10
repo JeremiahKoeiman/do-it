@@ -1,0 +1,12 @@
+{
+  "name": "@org/authentication",
+  "peerDependencies": {
+    "@angular/common": "18.2.3",
+    "@angular/core": "18.2.3"
+  },
+  "dependencies": {
+    "ngx-forkable-http-client": "^4.0.0",
+    "tslib": "^2.6.2"
+  },
+  "sideEffects": false
+}

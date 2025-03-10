@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.base.compiler-options.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      // Applicatopn
+      "#sd/app/*": ["./dist/apps/shipment-dashboard/src/app/*"],
+      "#sd/assets/*": ["./dist/apps/shipment-dashboard/src/assets/*"],
+      "#sd/environment": ["./dist/apps/shipment-dashboard/src/environments/environment.ts"],
+
+      "#api/*": ["./dist/apps/api/src/app/*"],
+
+      // Libraries
+      "@org/components/*": ["./dist/libs/components/*"],
+      "@org/utilities/*": ["./dist/libs/utilities/*"],
+      "@org/authentication/*": ["./dist/libs/authentication/*"]
+    }
+  }
+}

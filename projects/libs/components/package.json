@@ -1,0 +1,26 @@
+{
+  "name": "@org/components",
+  "version": "0.0.1",
+  "peerDependencies": {
+    "@angular/common": "^19.0.0",
+    "@angular/core": "^19.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    "./styling": {
+      "style": "./styling/component-styles.css"
+    },
+    "./styling/core": {
+      "style": "./styling/preflight.css"
+    },
+    "./styling/fonts": {
+      "sass": "./styling/fonts.scss"
+    },
+    "./styling/frameworks/tailwind/presets": {
+      "default": "./styling/tailwind/presets.mjs"
+    }
+  }
+}

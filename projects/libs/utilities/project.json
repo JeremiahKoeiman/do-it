@@ -1,0 +1,25 @@
+{
+  "name": "@org/utilities",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "projects/libs/utilities",
+  "prefix": "qls",
+  "tags": ["scope:org-lib", "scope:core"],
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "outputs": ["{workspaceRoot}/dist/libs/{projectName}"],
+      "options": {
+        "tsConfig": "{projectRoot}/tsconfig.lib.prod.json",
+        "project": "{projectRoot}/ng-package.json"
+      }
+    },
+    "test": {
+      "executor": "@angular-devkit/build-angular:karma",
+      "options": {
+        "tsConfig": "{projectRoot}/tsconfig.spec.json",
+        "polyfills": ["zone.js", "zone.js/testing"]
+      }
+    }
+  }
+}

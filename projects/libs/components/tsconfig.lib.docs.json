@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "../../../dist/out-tsc",
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": true,
+    "sourceMap": true,
+    "types": []
+  },
+  "exclude": ["./**/*.spec.ts", "./**/test.ts", "./**/*.stories.ts", "./**/*.stories.js"],
+  "include": ["./**/*.ts"]
+}
