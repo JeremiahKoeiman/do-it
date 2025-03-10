@@ -6,6 +6,8 @@ const ticketNumber = `#${issue}`;
 
 const messagesToIgnore = ['wip', 'WIP', 'deps', 'deps-dev', '!'];
 
+const projectScopes = ['api', 'api-e2e', 'utilities', 'components', 'authentication', 'root'];
+
 /** @type {import('cz-git').UserConfig} */
 const Configuration = {
   extends: ['@commitlint/config-conventional'],
@@ -66,8 +68,7 @@ const Configuration = {
     minSubjectLength: 5,
     allowCustomScopes: false,
     allowEmptyScopes: false,
-    scopes: [ticketNumber],
-    defaultScope: ticketNumber
+    scopes: projectScopes
   }
 };
 
