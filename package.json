@@ -41,7 +41,7 @@
     "reflect-metadata": "0.1.14",
     "rxjs": "7.8.0",
     "tslib": "2.3.0",
-    "typeorm": "0.3.20"
+    "typeorm": "0.3.31"
   },
   "devDependencies": {
     "@commitlint/cli": "19.4.0",
